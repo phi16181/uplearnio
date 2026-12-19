@@ -46,18 +46,17 @@ function card(page) {
       font-size: ${page.ogTitle.length > 54 ? 60 : 70}px; font-weight: 700;
       line-height: 1.1; letter-spacing: -0.03em; max-width: 960px; text-wrap: balance;
     }
-    .foot { display: flex; align-items: center; gap: 18px; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .eyebrow {
       font-size: 19px; font-weight: 600; letter-spacing: 0.14em;
       text-transform: uppercase; color: #38bdf8; white-space: nowrap;
     }
-    .rule { flex: 1; height: 1px; background: rgba(148,163,184,0.3); }
     .url { font-size: 19px; color: #94a3b8; }
   </style></head><body>
     <div class="brand">${MARK}<span>Uplearn<span class="tld">.io</span></span></div>
     <h1>${page.ogTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</h1>
     <div class="foot">
-      <span class="eyebrow">${eyebrow}</span><span class="rule"></span><span class="url">uplearn.io</span>
+      <span class="eyebrow">${eyebrow}</span><span class="url">uplearn.io</span>
     </div>
   </body></html>`
 }
