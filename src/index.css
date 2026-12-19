@@ -72,11 +72,18 @@ button { font-family: inherit; cursor: pointer; }
 
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--navy-950); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 78px; }
-.brand { display: flex; align-items: center; gap: 12px; color: var(--slate-50); }
-.brand img { height: 34px; width: auto; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-weight: 700; font-size: 18px; color: var(--slate-50); }
-.brand-tagline { font-size: 11.5px; color: var(--slate-400); letter-spacing: 0.02em; }
+/* The logo mark inherits `color`, so the brand link is the only place that
+   decides whether it draws light or dark. --logo-accent steps deeper on light
+   grounds so the accent keeps its contrast there. */
+:root { --logo-accent: #0ea5e9; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--slate-50); --logo-accent: var(--sky-400);
+}
+.brand-mark { flex: none; display: block; }
+.brand-name { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; color: inherit; }
+.brand-tld { color: var(--sky-400); font-weight: 600; }
+@media (max-width: 420px) { .brand-name { font-size: 17px; } }
 
 .main-nav { display: flex; align-items: center; gap: 36px; }
 .main-nav a { font-size: 14.5px; font-weight: 500; color: var(--slate-200); transition: color 0.15s ease; }
@@ -244,7 +251,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .site-footer { background: var(--navy-950); color: var(--slate-400); padding: 64px 0 28px; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
-.footer-brand .brand-name { font-size: 19px; }
+.footer-brand .brand { gap: 10px; }
 .footer-about { margin-top: 18px; font-size: 14px; line-height: 1.7; max-width: 340px; }
 .footer-social { display: flex; gap: 12px; margin-top: 22px; }
 .footer-social a {

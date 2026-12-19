@@ -74,6 +74,28 @@ Every statistic on the site carries a named source, and `src/data/research.js` i
 place they are defined. A claim without a source either gets one or does not ship. Check the
 cited reports before reusing a figure elsewhere.
 
+## Logo
+
+The mark is the Lineage drawing: one source at the top, passed down to the people and systems
+that come after.
+
+`src/components/Logo.jsx` renders it inline rather than loading an image file. The outline is
+`currentColor`, so the mark takes the text colour of whatever sits around it and needs no second
+file for dark and light grounds. Only the accent is fixed, through `--logo-accent`, which steps
+from the brighter sky blue on dark grounds to a deeper one on light. The wordmark beside it is
+live text, which keeps it crisp at any size and lets it recolour with the theme.
+
+| File | Use |
+|---|---|
+| `src/components/Logo.jsx` | Header and footer. Exports `Logo` (mark plus wordmark) and `LogoMark` |
+| `public/favicon.svg` | Browser tab. Carries its own `prefers-color-scheme` rule, so it follows the operating system theme |
+| `public/favicon.png` | 180px fallback and Apple touch icon. A PNG cannot follow the theme, so it ships on its own navy ground |
+| `public/uplearn-mark-on-dark.svg` | Email signatures, decks, anywhere `currentColor` is unavailable |
+| `public/uplearn-mark-on-light.svg` | The same, for light grounds |
+
+The favicon is drawn with heavier strokes than the site mark. That is optical sizing for 16px,
+not a different logo: the web weights close up at tab size.
+
 ## Screenshots
 
 `src/components/ScreenshotFrame.jsx` renders a deliberately visible **placeholder** when no

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo.png'
+import Logo from './Logo.jsx'
 import services from '../data/services.js'
 
 const COMPANY_LINKS = [
@@ -17,9 +17,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link to="/" className="brand">
-              <img src={logo} alt="Uplearn.io logo" />
-              <span className="brand-name">Uplearn.io</span>
+            <Link to="/" className="brand" aria-label="Uplearn.io home">
+              <Logo />
             </Link>
             <p className="footer-about">
               We capture how your best people think and turn it into knowledge your AI agents

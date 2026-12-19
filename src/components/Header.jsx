@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import logo from '../assets/logo.png'
+import Logo from './Logo.jsx'
 import services from '../data/services.js'
 import NavDropdown from './NavDropdown.jsx'
 
@@ -31,8 +31,8 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container">
-        <Link to="/" className="brand" onClick={closeAll}>
-          <img src={logo} alt="Uplearn.io logo" />
+        <Link to="/" className="brand" onClick={closeAll} aria-label="Uplearn.io home">
+          <Logo />
         </Link>
 
         <nav className={`main-nav${open ? ' open' : ''}`}>
