@@ -1,16 +1,20 @@
-import { Navigate, Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
 import Home from './pages/Home.jsx'
+import ExpertiseCapture from './pages/ExpertiseCapture.jsx'
+import Method from './pages/Method.jsx'
+import Services from './pages/Services.jsx'
+import ServiceDetail from './pages/ServiceDetail.jsx'
+import Industries from './pages/Industries.jsx'
+import WhyUplearn from './pages/WhyUplearn.jsx'
+import Security from './pages/Security.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
-import Practices from './pages/Practices.jsx'
-import CourseDetail from './pages/CourseDetail.jsx'
-import LegacyCourseRedirect from './pages/LegacyCourseRedirect.jsx'
-import ScrollToTop from './components/ScrollToTop.jsx'
-import { LEAD_SLUG } from './data/courses.js'
+import LegacyRedirect from './pages/LegacyRedirect.jsx'
 
-function App() {
+export default function App() {
   return (
     <>
       <ScrollToTop />
@@ -18,22 +22,27 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/expertise-capture" element={<ExpertiseCapture />} />
+          <Route path="/method" element={<Method />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/why-uplearn" element={<WhyUplearn />} />
+          <Route path="/security" element={<Security />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/practices" element={<Practices />} />
-          <Route path="/practices/:slug" element={<CourseDetail />} />
-          <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
-          <Route path="/courses" element={<Navigate to="/practices" replace />} />
-          {/* The capability assessment became the Supply Chain AI Roadmap practice. */}
-          <Route
-            path="/capability-assessment"
-            element={<Navigate to={`/practices/${LEAD_SLUG}`} replace />}
-          />
+
+          {/* Retired URLs from the earlier positioning. */}
+          <Route path="/practices" element={<LegacyRedirect />} />
+          <Route path="/practices/:slug" element={<LegacyRedirect />} />
+          <Route path="/courses" element={<LegacyRedirect />} />
+          <Route path="/courses/:slug" element={<LegacyRedirect />} />
+          <Route path="/capability-assessment" element={<LegacyRedirect />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
     </>
   )
 }
-
-export default App

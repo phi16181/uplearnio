@@ -1,32 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import logo from '../assets/logo.png'
-import courses, { LEAD_SLUG } from '../data/courses.js'
+import Logo from './Logo.jsx'
+import services from '../data/services.js'
+import NavDropdown from './NavDropdown.jsx'
+
+const SERVICE_LINKS = [
+  { to: '/services', label: 'All Services', end: true },
+  ...services.map((service) => ({ to: service.path, label: service.title })),
+]
+
+const COMPANY_LINKS = [
+  { to: '/why-uplearn', label: 'Why Uplearn.io' },
+  { to: '/security', label: 'Security & Data' },
+  { to: '/about', label: 'About' },
+]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  const practicesActive = location.pathname.startsWith('/practices')
-  const detailsRef = useRef(null)
+  const { pathname } = location
 
-  const closeAll = () => {
-    setOpen(false)
-    if (detailsRef.current) detailsRef.current.open = false
-  }
+  const servicesActive = pathname.startsWith('/services') || pathname === '/expertise-capture'
+  const companyActive =
+    pathname.startsWith('/why-uplearn') ||
+    pathname.startsWith('/security') ||
+    pathname.startsWith('/about')
 
-  // Native <details> keeps its own open/closed state, which survives route
-  // changes because Header never unmounts. Force it closed whenever the
-  // route changes so the dropdown doesn't stay open on the next page.
-  useEffect(() => {
-    if (detailsRef.current) detailsRef.current.open = false
-  }, [location.pathname])
+  const closeAll = () => setOpen(false)
 
   return (
     <header className="site-header">
       <div className="container">
-        <Link to="/" className="brand" onClick={closeAll}>
-          <img src={logo} alt="UpLearn.io logo" />
-
+        <Link to="/" className="brand" onClick={closeAll} aria-label="Uplearn.io home">
+          <Logo />
         </Link>
 
         <nav className={`main-nav${open ? ' open' : ''}`}>
@@ -34,55 +40,38 @@ export default function Header() {
             Home
           </NavLink>
 
-          <details className="nav-dropdown" ref={detailsRef}>
-            <summary className={practicesActive ? 'active' : ''}>
-              Practices
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" className="caret">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </summary>
-            <ul className="dropdown-panel">
-              <li>
-                <NavLink
-                  to="/practices"
-                  end
-                  onClick={closeAll}
-                  className={({ isActive }) => (isActive ? 'active' : '')}
-                >
-                  All Practices
-                </NavLink>
-              </li>
-              {courses.map((course) => (
-                <li key={course.slug}>
-                  <NavLink
-                    to={`/practices/${course.slug}`}
-                    onClick={closeAll}
-                    className={({ isActive }) => (isActive ? 'active' : '')}
-                  >
-                    {course.title}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </details>
+          <NavDropdown
+            label="Services"
+            isActive={servicesActive}
+            links={SERVICE_LINKS}
+            onNavigate={closeAll}
+          />
 
-          <NavLink to="/about" onClick={closeAll} className={({ isActive }) => (isActive ? 'active' : '')}>
-            About
+          <NavLink to="/method" onClick={closeAll} className={({ isActive }) => (isActive ? 'active' : '')}>
+            Method
           </NavLink>
+
+          <NavLink to="/industries" onClick={closeAll} className={({ isActive }) => (isActive ? 'active' : '')}>
+            Industries
+          </NavLink>
+
+          <NavDropdown
+            label="Company"
+            isActive={companyActive}
+            links={COMPANY_LINKS}
+            onNavigate={closeAll}
+          />
+
           <NavLink to="/contact" onClick={closeAll} className={({ isActive }) => (isActive ? 'active' : '')}>
             Contact
           </NavLink>
         </nav>
 
         <div className="header-actions">
-          <Link to={`/practices/${LEAD_SLUG}`} className="btn btn-primary">
-            Start With a Roadmap
+          <Link to="/contact" className="btn btn-primary">
+            Book a Scoping Call
           </Link>
-          <button
-            className="nav-toggle"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen((v) => !v)}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>

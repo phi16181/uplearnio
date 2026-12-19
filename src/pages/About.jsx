@@ -1,36 +1,50 @@
 import { Link } from 'react-router-dom'
-import profilePhoto from "../assets/profile.jpg";
-import { LEAD_SLUG } from '../data/courses.js';
-
+import founderPhoto from '../assets/founder.jpg'
 
 export default function About() {
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>About Us</span>
-          <h1>
-            We&rsquo;re a learning sciences company that works on-site with supply chain
-            organizations, built on two convictions: that rapid adaptation is the essential
-            skill of our era, and that meaningful work should be accessible to everyone.
-          </h1>
+          <span className="eyebrow">About</span>
+          <h1>We got here from the other direction</h1>
+          <p className="lead">
+            Most people arriving at agent knowledge come from software. We came from twenty years
+            of asking experts how they actually decide, which turns out to be the hard part.
+          </p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="about-intro">
+          <div className="split">
             <div>
-              <h2 style={{ fontSize: 26, marginBottom: 16 }}>
-                As technology accelerates, the most valuable skill won&rsquo;t be mastering a
-                single tool&mdash;it will be the ability to pivot and acquire new skills quickly.
-                Learning how to learn is the best investment you can make.
-              </h2>
+              <span className="eyebrow">Why This Company</span>
+              <h2>The bottleneck moved</h2>
+              <p>
+                For two decades the problem was getting expert reasoning into a form a person could
+                learn from. That meant sitting with experts, finding the cue behind the rule, and
+                working out which of their explanations was the real one. It is painstaking work,
+                and most of what people believe about their own expertise turns out to be wrong.
+              </p>
+              <p>
+                Then agents arrived and needed exactly the same thing, in a different wrapper. The
+                models are capable. The platforms are usable. What nobody has is the tacit
+                reasoning, because it was never written down and the methods for getting at it live
+                in cognitive science, not in software.
+              </p>
+              <p>
+                So that is the whole company: get the judgment out of your experts&rsquo; heads,
+                and put it where your agents can reach it.
+              </p>
             </div>
             <div className="founder-card">
-              <div className="founder-photo">BM</div>
-              <h3 style={{ fontSize: 18, marginBottom: 4 }}>Benjamin Manning</h3>
-              <p style={{ color: 'var(--slate-500)', fontSize: 14 }}>Founder</p>
+              <img className="founder-photo" src={founderPhoto} alt="Benjamin Manning" width="560" height="560" />
+              <h3>Benjamin Manning</h3>
+              <p className="founder-role">Founder</p>
+              <p className="founder-blurb">
+                Engineer, operator and learning scientist. Every engagement is led by him.
+              </p>
             </div>
           </div>
         </div>
@@ -38,62 +52,40 @@ export default function About() {
 
       <section className="section section-alt">
         <div className="container">
-          <div className="section-header center">
-            <span className="eyebrow">Who Teaches This</span>
-            <h2>Taught by someone who has run the operation</h2>
+          <div className="section-header">
+            <span className="eyebrow">The Background</span>
+            <h2>Three things that had to overlap</h2>
             <p>
-              Big 4 firms staff industrial engagements with people who have never been in a
-              distribution center. Every engagement here is led by an operator.
+              Expertise capture for agents sits at an awkward intersection. It needs someone who
+              has done the elicitation, built the systems, and run the operation.
             </p>
           </div>
           <div className="grid-3">
             <div className="feature-card">
-              <h3>Global supply chain operations</h3>
+              <h3>Knowledge elicitation</h3>
               <p>
-                Leadership across planning, sourcing, execution, and logistics &mdash; the
-                same functions these engagements are built around. The assessment work is done
-                by someone who has carried the operating metrics being discussed, not by a
-                consultant applying a maturity model to an industry they have read about.
+                Twenty years applying learning science to pull expert reasoning out of practitioners
+                and into a usable form, with instructor affiliation at Georgia Tech and teaching
+                experience across three Research I universities. The craft of getting at what
+                someone knows but cannot articulate is the part that does not transfer from
+                software.
               </p>
             </div>
             <div className="feature-card">
-              <h3>Systems built, not just taught</h3>
+              <h3>Systems engineering</h3>
               <p>
                 Three engineering degrees and thirty years as a practicing software and systems
-                engineer. The architecture, integration, and governance work in the agentic
-                practice is work our founder has shipped, including the failure modes.
+                engineer. Packaging knowledge so an agent platform can actually load it, and
+                building evaluation sets that mean something, is engineering work.
               </p>
             </div>
             <div className="feature-card">
-              <h3>Georgia Tech, and two decades of learning science</h3>
+              <h3>Having run the operation</h3>
               <p>
-                Instructor affiliation with Georgia Tech and teaching experience at three
-                Research I universities. The Story-Centered Curriculum method behind every
-                engagement comes from twenty years of applying learning science research, not
-                from a course design template.
+                Leadership across planning, sourcing, execution and logistics. Knowing which
+                decisions in an operation carry real risk, and which ones only look like they
+                do, comes from having owned the metrics, not from a maturity model.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-dark">
-        <div className="container">
-          <div className="section-header center">
-            <h2>Let Numbers Talk</h2>
-          </div>
-          <div className="stats-row">
-            <div className="stat-block">
-              <b>20+</b>
-              <span>Years of Experience</span>
-            </div>
-            <div className="stat-block">
-              <b>3</b>
-              <span>Practice Areas</span>
-            </div>
-            <div className="stat-block">
-              <b>1</b>
-              <span>Industry We Work In</span>
             </div>
           </div>
         </div>
@@ -101,104 +93,46 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <div className="grid-2">
+          <div className="split split-reverse">
             <div>
-              <span className="eyebrow">Our Vision</span>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14 }}>
-                Stop hiring for skills you could build internally. The talent you need is
-                usually already on your payroll. We embed with your supply chain team on-site,
-                restructure how the work gets done, and leave the capability behind.
+              <span className="eyebrow">How We Work</span>
+              <h2>Small, specific, and done with you</h2>
+              <p>
+                Engagements are scoped to one role or domain at a time, because that is the unit at
+                which expertise is actually coherent. Trying to capture an entire function at once
+                produces a taxonomy, not knowledge.
               </p>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14 }}>
-                Our Story-Centered Curriculum, refined over 20 years of learning science
-                application, places your employees inside authentic professional scenarios where
-                they actively solve complex problems under the guidance of practicing industry
-                experts.
+              <p>
+                We do not sell a platform and we do not resell anyone else&rsquo;s. We use an
+                experience capture platform to do the automated part of the work, and what you keep
+                at the end is the knowledge, the evaluation set and the rules, in formats
+                your team can take anywhere.
               </p>
-              <p style={{ color: 'var(--slate-600)' }}>
-                The ROI is straightforward: capable teams make better decisions faster, and
-                upskilling existing employees costs a fraction of recruiting, hiring, and
-                onboarding specialized talent. Every engagement is measured against an operating
-                metric you already own.
+              <p>
+                And we will tell you when the answer is no. If there is no record to capture from,
+                or the decisions in scope turn out to be genuinely proceduralized, that is worth
+                finding out on a call rather than three weeks into an engagement.
               </p>
             </div>
-            <div>
-              <span className="eyebrow">Our Mission</span>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14, fontWeight: 600 }}>
-                We don&rsquo;t just train your teams. We teach them how to train themselves.
-              </p>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14 }}>
-                In a landscape where technical skills have a 2&ndash;3 year half-life, the real
-                competitive advantage isn&rsquo;t what your employees know&mdash;it&rsquo;s how
-                quickly they can learn what they&rsquo;ll need to know next.
-              </p>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14 }}>
-                Our programs embed metacognitive skill development into every learning experience.
-                Through Story-Centered Curriculum refined over 20 years, your teams tackle
-                authentic workplace challenges while simultaneously learning:
-              </p>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {[
-                  'How to deconstruct complex problems into learnable components',
-                  'Which learning strategies work for different types of skills',
-                  'How to seek, evaluate, and apply new information effectively',
-                  'How experts actually think through ambiguous situations',
-                ].map((item) => (
-                  <li key={item} style={{ display: 'flex', gap: 10, fontSize: 14.5, color: 'var(--slate-600)' }}>
-                    <span className="check-dot" style={{ background: 'rgba(56,189,248,0.14)', color: 'var(--sky-400)' }}>&#10003;</span>
-                    {item}
-                  </li>
-                ))}
+            <div className="panel">
+              <h3>What we don&rsquo;t do</h3>
+              <ul className="included-list">
+                <li>Sell or resell an agent platform</li>
+                <li>Run generic AI training programmes</li>
+                <li>Produce a strategy deck and leave</li>
+                <li>Interview your experts for weeks</li>
+                <li>Put anything in a knowledge pack that an expert has not confirmed</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="cta-band">
         <div className="container">
-          <div className="story-block">
-            <div className="story-photo">
-              <img
-                src={profilePhoto}
-                alt="Benjamin Manning"
-                className="story-photo-img"
-              />
-            </div>
-            <div>
-              <h2 style={{ fontSize: 28, marginBottom: 18 }}>
-                Out of Tragedy Comes a New Beginning
-              </h2>
-              <p style={{ color: 'var(--slate-600)', marginBottom: 14 }}>
-                Our founder and CEO sustained a Spinal Cord Injury (SCI) in an automobile accident
-                in high school that left him paralyzed from the chest down and confined to a
-                wheelchair without the use of his hands.
-              </p>
-              <p style={{ color: 'var(--slate-600)' }}>
-                Since 1993 and with the support of an awesome family, he completed three
-                engineering degrees, worked as a practicing software and system engineer for 30
-                years and taught at three different Research I level universities.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="cta-band">
-            <span className="eyebrow">Start Here</span>
-            <h2>Start with a roadmap.</h2>
-            <p>
-              We assess where AI actually pays in your network, whether your data can support
-              it, and what to fund first. You leave with a costed, sequenced plan you can defend
-              to finance &mdash; and a clear view of which of our other practices, if any, you
-              need.
-            </p>
-            <Link to={`/practices/${LEAD_SLUG}`} className="btn btn-primary">
-              Start With a Roadmap
-            </Link>
-          </div>
+          <h2>Start with one role</h2>
+          <p>A scoping call is the fastest way to find out whether there is anything here for you.</p>
+          <Link to="/contact" className="btn btn-primary">Book a Scoping Call</Link>
         </div>
       </section>
     </>
