@@ -546,3 +546,52 @@ button { font-family: inherit; cursor: pointer; }
 .contact-aside .panel h2 { font-size: 17px; margin-bottom: 18px; }
 
 @media (max-width: 720px) { .cta-band { padding: 56px 0; } }
+
+/* Method process diagram. Colors live here so the SVG component carries no
+   literal values and can sit in a light or a dark section unchanged. */
+.method-loop {
+  margin: 0;
+  --ml-surface: #ffffff;
+  --ml-surface-2: var(--slate-100);
+  --ml-line: #cbd5e1;
+  --ml-ink: var(--slate-900);
+  --ml-muted: var(--slate-500);
+  --ml-soft: var(--slate-400);
+  --ml-accent: #0284c7;
+  --ml-accent-text: #0369a1;
+  --ml-accent-wash: #e0f2fe;
+}
+.section-dark .method-loop,
+.cta-band .method-loop {
+  --ml-surface: #0f1829;
+  --ml-surface-2: var(--navy-800);
+  --ml-line: #2b3a56;
+  --ml-ink: var(--slate-50);
+  --ml-muted: var(--slate-400);
+  --ml-soft: var(--slate-500);
+  --ml-accent: var(--sky-400);
+  --ml-accent-text: var(--sky-400);
+  --ml-accent-wash: #0c2a40;
+}
+/* A cycle does not stack into one column, so below its legible width the
+   diagram scrolls inside its own box rather than shrinking into illegibility. */
+.method-loop-scroll { overflow-x: auto; padding-bottom: 4px; }
+.method-loop svg { display: block; width: 100%; min-width: 560px; max-width: 660px; margin: 0 auto; height: auto; }
+.method-loop figcaption {
+  margin: 20px auto 0; max-width: 580px; text-align: center;
+  font-size: 14px; line-height: 1.65; color: var(--slate-500);
+}
+.section-dark .method-loop figcaption { color: var(--slate-400); }
+
+.ml-box { fill: var(--ml-surface); stroke: var(--ml-line); stroke-width: 1.25; }
+.ml-box-2 { fill: var(--ml-surface-2); stroke: var(--ml-line); stroke-width: 1.25; }
+.ml-box-a { fill: var(--ml-accent-wash); stroke: var(--ml-accent); stroke-width: 1.4; }
+.ml-t { fill: var(--ml-ink); font-size: 13px; font-weight: 600; }
+.ml-s { fill: var(--ml-muted); font-size: 11px; }
+.ml-e { fill: var(--ml-accent-text); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; }
+.ml-l { fill: var(--ml-muted); font-size: 10.5px; font-weight: 500; }
+.ml-la { fill: var(--ml-accent-text); font-size: 10.5px; font-weight: 600; }
+.ml-flow { stroke: var(--ml-soft); stroke-width: 1.4; fill: none; }
+.ml-flow-a { stroke: var(--ml-accent); stroke-width: 1.6; fill: none; }
+.ml-head { fill: var(--ml-soft); }
+.ml-head-a { fill: var(--ml-accent); }
