@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo.png'
-import courses from '../data/courses.js'
+import services from '../data/services.js'
 
-const QUICK_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/practices', label: 'All Practices' },
+const COMPANY_LINKS = [
+  { to: '/method', label: 'The Uplearn Method' },
+  { to: '/industries', label: 'Industries' },
+  { to: '/why-uplearn', label: 'Why Uplearn' },
+  { to: '/security', label: 'Security & Data' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -16,13 +18,12 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <img src={logo} alt="UpLearn.io logo" />
-              <span className="brand-name">UpLearn.io</span>
+              <img src={logo} alt="Uplearn logo" />
+              <span className="brand-name">Uplearn</span>
             </Link>
             <p className="footer-about">
-              On-site AI capability building for supply chain organizations. We build the
-              curriculum around your workflows, your systems, and your data, then leave the
-              capability behind.
+              We capture how your best people think and turn it into knowledge your AI agents
+              can use. Without putting your experts through weeks of interviews.
             </p>
             <div className="footer-social">
               <a href="https://www.facebook.com/profile.php?id=61581394787873" target="_blank" rel="noreferrer" aria-label="Facebook">
@@ -38,20 +39,20 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Practices</h4>
+            <h4>Services</h4>
             <ul>
-              {courses.map((course) => (
-                <li key={course.slug}>
-                  <Link to={`/practices/${course.slug}`}>{course.title}</Link>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link to={service.path}>{service.title}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="footer-col">
-            <h4>Quick Links</h4>
+            <h4>Company</h4>
             <ul>
-              {QUICK_LINKS.map((link) => (
+              {COMPANY_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to}>{link.label}</Link>
                 </li>
@@ -62,14 +63,14 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Get In Touch</h4>
             <ul>
-              <li><a href="mailto:ben@uplearn.io">Email: ben@uplearn.io</a></li>
+              <li><a href="mailto:ben@uplearn.io">ben@uplearn.io</a></li>
               <li>3060 Mercer University Dr, Atlanta, GA 30341</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} UpLearn.io. All Rights Reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Uplearn. All Rights Reserved.</span>
         </div>
       </div>
     </footer>
