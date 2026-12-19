@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard.jsx'
 import FeatureCard from '../components/FeatureCard.jsx'
 import NetworkArt from '../components/NetworkArt.jsx'
+import capturedDecisions from '../assets/captured-decisions.webp'
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx'
 import services from '../data/services.js'
 import METHOD_STEPS from '../data/method.js'
@@ -194,8 +195,10 @@ export default function Home() {
               </p>
             </div>
             <ScreenshotFrame
-              label="Expert confirmation view"
-              caption="Experts confirm or correct drafted decisions in short sessions."
+              src={capturedDecisions}
+              label="Captured decisions in use"
+              alt="A project view in the experience capture platform, comparing a live project's decisions against sixteen completed projects. It flags that the vendor was selected directly, where the projects with the best outcomes selected via benchmark, and charts the paths similar projects took through each phase."
+              caption="Decisions captured from completed work, set against the choices a live project is making."
             />
           </div>
         </div>
