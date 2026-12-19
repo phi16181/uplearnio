@@ -39,11 +39,10 @@ button { font-family: inherit; cursor: pointer; }
 .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center;
   font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--sky-400); margin-bottom: 14px;
 }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--sky-400); display: inline-block; }
 
 .section { padding: 88px 0; }
 .section-tight { padding: 56px 0; }
