@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import MethodLoop from '../components/MethodLoop.jsx'
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx'
 import METHOD_STEPS, { METHOD_CONTRASTS } from '../data/method.js'
 
@@ -14,6 +15,16 @@ export default function Method() {
             and the experts cannot spare the time. We built the method around that constraint
             rather than ignoring it.
           </p>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">The Shape Of It</span>
+            <h2>Three steps that feed each other</h2>
+          </div>
+          <MethodLoop />
         </div>
       </section>
 
