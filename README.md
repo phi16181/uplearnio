@@ -148,7 +148,7 @@ has to fetch one to see its `noindex` and canonical link.
 ```
 npm run seo            # lint titles, descriptions and schema; the build gate
 npm run og             # regenerate public/og/*.jpg social cards via Playwright
-SITE_URL=https://www.uplearn.io npm run build   # override the production origin
+SITE_URL=https://uplearn.io npm run build       # override the production origin
 ```
 
 `scripts/check-seo.js` fails the build on a missing, duplicate or out-of-range title or
@@ -170,9 +170,10 @@ and `noindex`. Configure host-level 301s for those paths where you can. The stub
 plain static host serves in the meantime. Still configure an SPA fallback to `index.html` for
 anything not prerendered.
 
-Canonicals point at the apex domain, so configure a host-level 301 from `www.uplearn.io` to
-`uplearn.io` as well. Without it both hosts serve the same pages and compete for the same
-canonical.
+The site is served from `www.uplearn.io`, and the apex 308s to it, so canonicals point at `www`
+to match. Keep those two facts in step: a canonical that redirects is a contradictory signal, and
+it is the kind of thing that survives a long time unnoticed. If the serving host ever moves to the
+apex, flip `DEFAULT_SITE_URL` in `src/data/seo.js` in the same change.
 
 ## Images
 Imagery beyond the logo is inline SVG/CSS rather than re-hosted JPEGs, which keeps the site

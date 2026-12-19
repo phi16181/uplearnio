@@ -19,7 +19,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
 
-// Deploys to another host override this: SITE_URL=https://www.uplearn.io npm run build
+// Deploys to another host override this: SITE_URL=https://uplearn.io npm run build
 const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 const TWITTER_HANDLE = '@UpLearnio'
 const BUILD_DATE = new Date().toISOString().slice(0, 10)
