@@ -10,7 +10,7 @@ const SERVICE_LINKS = [
 ]
 
 const COMPANY_LINKS = [
-  { to: '/why-uplearn', label: 'Why Uplearn' },
+  { to: '/why-uplearn', label: 'Why Uplearn.io' },
   { to: '/security', label: 'Security & Data' },
   { to: '/about', label: 'About' },
 ]
@@ -32,7 +32,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container">
         <Link to="/" className="brand" onClick={closeAll}>
-          <img src={logo} alt="Uplearn logo" />
+          <img src={logo} alt="Uplearn.io logo" />
         </Link>
 
         <nav className={`main-nav${open ? ' open' : ''}`}>

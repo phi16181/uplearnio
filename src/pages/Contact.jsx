@@ -35,7 +35,7 @@ function buildMailto(form) {
     'Message:',
     form.message,
   ]
-  const subject = form.company ? `Scoping call \u2014 ${form.company}` : 'Scoping call enquiry'
+  const subject = form.company ? `Scoping call: ${form.company}` : 'Scoping call enquiry'
   return `mailto:ben@uplearn.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
 }
 
@@ -116,7 +116,7 @@ export default function Contact() {
               <p className="form-note">
                 {sent
                   ? 'Your email client should have opened with this filled in. If it did not, write to ben@uplearn.io directly.'
-                  : 'This opens a pre-filled email in your own mail client \u2014 nothing is sent from this page.'}
+                  : 'This opens a pre-filled email in your own mail client. Nothing is sent from this page.'}
               </p>
             </form>
 

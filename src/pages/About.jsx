@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import founderPhoto from '../assets/founder.jpg'
 
 export default function About() {
   return (
@@ -9,7 +10,7 @@ export default function About() {
           <h1>We got here from the other direction</h1>
           <p className="lead">
             Most people arriving at agent knowledge come from software. We came from twenty years
-            of asking experts how they actually decide &mdash; which turns out to be the hard part.
+            of asking experts how they actually decide, which turns out to be the hard part.
           </p>
         </div>
       </section>
@@ -38,7 +39,7 @@ export default function About() {
               </p>
             </div>
             <div className="founder-card">
-              <div className="founder-photo">BM</div>
+              <img className="founder-photo" src={founderPhoto} alt="Benjamin Manning" width="560" height="560" />
               <h3>Benjamin Manning</h3>
               <p className="founder-role">Founder</p>
               <p className="founder-blurb">
@@ -64,7 +65,7 @@ export default function About() {
               <h3>Knowledge elicitation</h3>
               <p>
                 Twenty years applying learning science to pull expert reasoning out of practitioners
-                and into a usable form &mdash; instructor affiliation with Georgia Tech and teaching
+                and into a usable form, with instructor affiliation at Georgia Tech and teaching
                 experience across three Research I universities. The craft of getting at what
                 someone knows but cannot articulate is the part that does not transfer from
                 software.
@@ -82,8 +83,8 @@ export default function About() {
               <h3>Having run the operation</h3>
               <p>
                 Leadership across planning, sourcing, execution and logistics. Knowing which
-                decisions in an operation carry real risk &mdash; and which ones only look like they
-                do &mdash; comes from having owned the metrics, not from a maturity model.
+                decisions in an operation carry real risk, and which ones only look like they
+                do, comes from having owned the metrics, not from a maturity model.
               </p>
             </div>
           </div>
@@ -104,7 +105,7 @@ export default function About() {
               <p>
                 We do not sell a platform and we do not resell anyone else&rsquo;s. We use an
                 experience capture platform to do the automated part of the work, and what you keep
-                at the end is the knowledge, the evaluation set and the rules &mdash; in formats
+                at the end is the knowledge, the evaluation set and the rules, in formats
                 your team can take anywhere.
               </p>
               <p>

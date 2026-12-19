@@ -3,9 +3,9 @@ import logo from '../assets/logo.png'
 import services from '../data/services.js'
 
 const COMPANY_LINKS = [
-  { to: '/method', label: 'The Uplearn Method' },
+  { to: '/method', label: 'The Uplearn.io Method' },
   { to: '/industries', label: 'Industries' },
-  { to: '/why-uplearn', label: 'Why Uplearn' },
+  { to: '/why-uplearn', label: 'Why Uplearn.io' },
   { to: '/security', label: 'Security & Data' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -18,8 +18,8 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <img src={logo} alt="Uplearn logo" />
-              <span className="brand-name">Uplearn</span>
+              <img src={logo} alt="Uplearn.io logo" />
+              <span className="brand-name">Uplearn.io</span>
             </Link>
             <p className="footer-about">
               We capture how your best people think and turn it into knowledge your AI agents
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Uplearn. All Rights Reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Uplearn.io. All Rights Reserved.</span>
         </div>
       </div>
     </footer>

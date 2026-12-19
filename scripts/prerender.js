@@ -11,60 +11,60 @@ import { PATH_REDIRECTS } from '../src/data/redirects.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
 
-const SITE_NAME = 'Uplearn'
+const SITE_NAME = 'Uplearn.io'
 
 const ROUTES = [
   {
     url: '/',
-    title: `${SITE_NAME} — Expertise Capture for AI Agents`,
+    title: `${SITE_NAME} | Expertise Capture for AI Agents`,
     description:
-      'Your AI agents have your data but not your judgment. We capture how your best people actually decide and turn it into knowledge your agents can use — without weeks of expert interviews.',
+      'Your AI agents have your data but not your judgment. We capture how your best people actually decide and turn it into knowledge your agents can use, without weeks of expert interviews.',
   },
   {
     url: '/expertise-capture',
-    title: `Expertise Capture for AI Agents — ${SITE_NAME}`,
+    title: `Expertise Capture for AI Agents | ${SITE_NAME}`,
     description:
       'Capture the cues, exceptions and escalation instincts your experts never wrote down, and package them for your agent platform with the evaluation set to check them.',
   },
   {
     url: '/method',
-    title: `The Uplearn Method: Capture, Confirm, Apply — ${SITE_NAME}`,
+    title: `The Uplearn.io Method: Capture, Confirm, Apply`,
     description:
       'Automated capture from work that already happened, experts confirming drafts instead of sitting through interviews, and knowledge packaged for your agents.',
   },
   {
     url: '/services',
-    title: `Services — ${SITE_NAME}`,
+    title: `Services | ${SITE_NAME}`,
     description:
       'Expertise-to-Agent capture, agent evaluation built from confirmed expert cases, and human-AI work design that decides which calls stay with people.',
   },
   {
     url: '/industries',
-    title: `Industries — ${SITE_NAME}`,
+    title: `Industries | ${SITE_NAME}`,
     description:
       'Insurance, field service, utilities, healthcare operations, financial operations and IT security: where expert judgment drives the outcome and the experienced are retiring.',
   },
   {
     url: '/why-uplearn',
-    title: `Why Uplearn — ${SITE_NAME}`,
+    title: `Why Uplearn.io | Expertise Capture for AI Agents`,
     description:
       'Platform vendors give you the runtime. Consultancies give you the strategy. Neither gets the reasoning out of your experts and into a form an agent can use.',
   },
   {
     url: '/security',
-    title: `Security & Data — ${SITE_NAME}`,
+    title: `Security & Data | ${SITE_NAME}`,
     description:
       'You scope the sources, experts confirm before anything is used, every captured item is traceable to a case and a person, and you own the output.',
   },
   {
     url: '/about',
-    title: `About — ${SITE_NAME}`,
+    title: `About | ${SITE_NAME}`,
     description:
-      'Twenty years of knowledge elicitation, thirty years of systems engineering, and operating experience — the three things expertise capture for agents has to sit between.',
+      'Twenty years of knowledge elicitation, thirty years of systems engineering, and operating experience: the three things expertise capture for agents has to sit between.',
   },
   {
     url: '/contact',
-    title: `Contact — ${SITE_NAME}`,
+    title: `Contact | ${SITE_NAME}`,
     description:
       'Which role would hurt most to lose? Book a scoping call and we will tell you whether there is enough of a record to capture from.',
   },
@@ -72,7 +72,7 @@ const ROUTES = [
     .filter((service) => !service.core)
     .map((service) => ({
       url: service.path,
-      title: `${service.title} — ${SITE_NAME}`,
+      title: `${service.title} | ${SITE_NAME}`,
       description: service.oneLine,
     })),
 ]
@@ -130,7 +130,7 @@ async function writeRedirectStub(fromPath, target) {
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content="0; url=${escapeAttribute(target)}" />
     <link rel="canonical" href="${escapeAttribute(target)}" />
-    <title>Moved — ${SITE_NAME}</title>
+    <title>Moved | ${SITE_NAME}</title>
   </head>
   <body>
     <p>This page has moved to <a href="${escapeAttribute(target)}">${escapeAttribute(target)}</a>.</p>

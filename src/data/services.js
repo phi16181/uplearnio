@@ -3,7 +3,7 @@
 // and putting it into agents, and nothing else.
 //
 // No engagement states a duration anywhere on this site, and the spec's price
-// guidance is internal — neither belongs in shipped copy.
+// guidance is internal, and neither belongs in shipped copy.
 
 const services = [
   {

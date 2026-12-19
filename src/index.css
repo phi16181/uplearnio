@@ -277,10 +277,10 @@ button { font-family: inherit; cursor: pointer; }
 
 .founder-card { background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
 .founder-photo {
-  width: 84px; height: 84px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--sky-400), var(--teal-400));
-  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 26px; color: var(--navy-950);
-  margin-bottom: 16px;
+  display: block; width: 112px; height: 112px; border-radius: 50%;
+  object-fit: cover; object-position: center top;
+  border: 3px solid #fff; box-shadow: var(--shadow-md);
+  margin-bottom: 18px; background: var(--slate-100);
 }
 
 .audience-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -457,7 +457,7 @@ button { font-family: inherit; cursor: pointer; }
   border-top: 1px solid var(--slate-200); background: #fff;
 }
 
-/* Conventional vs Uplearn */
+/* Conventional vs Uplearn.io */
 .contrast-table { border: 1px solid rgba(226, 232, 240, 0.14); border-radius: var(--radius); overflow: hidden; }
 .contrast-head, .contrast-row { display: grid; grid-template-columns: 1fr 1fr; }
 .contrast-head {

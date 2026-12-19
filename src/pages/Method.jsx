@@ -7,7 +7,7 @@ export default function Method() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">The Uplearn Method</span>
+          <span className="eyebrow">The Uplearn.io Method</span>
           <h1>Capture, Confirm, Apply</h1>
           <p className="lead">
             Expert knowledge projects usually fail for one reason: they are built on interviews,
@@ -48,7 +48,7 @@ export default function Method() {
           <div className="contrast-table">
             <div className="contrast-head">
               <span>Conventional approach</span>
-              <span>Uplearn</span>
+              <span>Uplearn.io</span>
             </div>
             {METHOD_CONTRASTS.map((row) => (
               <div className="contrast-row" key={row.uplearn}>

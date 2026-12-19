@@ -6,7 +6,7 @@ export default function WhyUplearn() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Why Uplearn</span>
+          <span className="eyebrow">Why Uplearn.io</span>
           <h1>Everyone is building agents. Almost nobody is filling them.</h1>
           <p className="lead">
             Platform vendors give you the runtime. Consultancies give you the strategy. Neither

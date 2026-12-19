@@ -1,14 +1,14 @@
-# Uplearn
+# Uplearn.io
 
 A fast, prerendered React site for uplearn.io (previously WordPress/Elementor), built with Vite.
 
-Uplearn is a consulting practice that **captures how a company's best people think and turns it
+Uplearn.io is a consulting practice that **captures how a company's best people think and turns it
 into knowledge AI agents can use**. The argument the whole site rests on: agents already have the
 documents and the data, and still fail on the cases experts find easy, because the cues,
 exceptions and escalation instincts that make an expert good were never written down.
 
 The method is **Capture, Confirm, Apply**. Capture is automated and reads work that already
-happened, so experts are never booked into interview marathons — they are only ever asked to
+happened, so experts are never booked into interview marathons. They are only ever asked to
 confirm or correct a draft, and nothing enters a knowledge pack until one of them does.
 
 Three services, all of them agent work:
@@ -20,23 +20,23 @@ Three services, all of them agent work:
 | Human-AI Work Design | `/services/human-ai-work-design` |
 
 ## Why it's fast
-- No WordPress/PHP/MySQL request cycle — this compiles to static HTML/JS/CSS served from a CDN.
+- No WordPress/PHP/MySQL request cycle: this compiles to static HTML/JS/CSS served from a CDN.
 - No page-builder (Elementor) runtime overhead or plugin bloat.
-- No external fonts or heavy images — visuals are inline SVG/CSS.
+- No external fonts or heavy images: visuals are inline SVG/CSS.
 - Every public route is prerendered to static HTML at build time, then hydrated, so crawlers
   and AI assistants get real content and users still get client-side routing after first paint.
 
 ## Pages
-- `/` — Home
-- `/expertise-capture` — The core service, in long form
-- `/method` — Capture, Confirm, Apply
-- `/services` — Service index
-- `/services/:slug` — The two non-core services
-- `/industries` — Where the missing judgment costs the most
-- `/why-uplearn` — Alternatives compared, what makes this defensible, the research
-- `/security` — Security and data handling
-- `/about` — About
-- `/contact` — Scoping-call form
+- `/`: Home
+- `/expertise-capture`: The core service, in long form
+- `/method`: Capture, Confirm, Apply
+- `/services`: Service index
+- `/services/:slug`: The two non-core services
+- `/industries`: Where the missing judgment costs the most
+- `/why-uplearn`: Alternatives compared, what makes this defensible, the research
+- `/security`: Security and data handling
+- `/about`: About
+- `/contact`: Scoping-call form
 
 Everything the earlier supply-chain positioning published (`/practices`, `/practices/:slug`,
 `/courses`, `/courses/:slug`, `/capability-assessment`) redirects into the structure above.
@@ -48,7 +48,7 @@ Page copy that repeats, or that drives more than one page, lives in `src/data/`:
 | File | What it drives |
 |---|---|
 | `services.js` | The three services: nav, footer, cards, and both service page templates |
-| `method.js` | The three method steps and the conventional-vs-Uplearn contrast table |
+| `method.js` | The three method steps and the conventional-vs-Uplearn.io contrast table |
 | `industries.js` | The six industry cards and the industry detail page |
 | `research.js` | Proof stats, the cited research list, the alternatives comparison, the moat pillars |
 | `redirects.js` | Every retired URL and where it now goes |
@@ -83,7 +83,7 @@ To drop in a real image, add it to `src/assets/` and pass it as `src` with an `a
 ## Contact form
 
 There is no backend. `src/pages/Contact.jsx` composes a pre-filled `mailto:` in the visitor's
-own mail client — fine as an interim, but it loses anyone without a configured desktop client.
+own mail client. Fine as an interim, but it loses anyone without a configured desktop client.
 Replace `buildMailto()` with a POST to a real form endpoint when one exists; the fields are
 already named for it.
 
@@ -111,7 +111,7 @@ preview matches what a static host actually serves.
 This is a static site. `npm run build` outputs a `dist/` folder you can deploy to Netlify,
 Vercel, Cloudflare Pages, GitHub Pages, or any static host/CDN. Prerendered routes are served
 as real files, and retired URLs get a `<meta http-equiv="refresh">` stub with a canonical link
-and `noindex`. Configure host-level 301s for those paths where you can — the stubs are what a
+and `noindex`. Configure host-level 301s for those paths where you can. The stubs are what a
 plain static host serves in the meantime. Still configure an SPA fallback to `index.html` for
 anything not prerendered.
 

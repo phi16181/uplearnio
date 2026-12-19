@@ -70,7 +70,7 @@ export default function Home() {
             <p className="lead">
               The reasoning that makes your best adjuster, technician or responder good at the
               job was never written down. We capture it and turn it into knowledge your agents
-              can use &mdash; without putting your experts through weeks of interviews.
+              can use, without putting your experts through weeks of interviews.
             </p>
             <div className="hero-cta">
               <Link to="/expertise-capture" className="btn btn-primary">
@@ -118,7 +118,7 @@ export default function Home() {
               <h2>Agents fail on the cases experts find easy</h2>
               <p className="lead">
                 A good agent handles the routine work. Then a file arrives that looks ordinary
-                and isn&rsquo;t, and the agent treats it as ordinary &mdash; because nothing in
+                and isn&rsquo;t, and the agent treats it as ordinary, because nothing in
                 its context says otherwise.
               </p>
               <p>
@@ -144,7 +144,7 @@ export default function Home() {
       <section className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">The Uplearn Method</span>
+            <span className="eyebrow">The Uplearn.io Method</span>
             <h2>Capture, Confirm, Apply</h2>
             <p>
               Three steps. Only one of them asks anything of your experts, and it asks them to
@@ -182,7 +182,7 @@ export default function Home() {
               </p>
               <p>
                 We use an experience capture platform that reads the record your experts have
-                already produced &mdash; the threads where a hard call was argued out, the
+                already produced: the threads where a hard call was argued out, the
                 escalation that became a decision, the post-incident review. It drafts what the
                 record says they know. Then your experts spend short sessions confirming or
                 correcting those drafts, on their own schedule, and nothing enters the knowledge
@@ -190,7 +190,7 @@ export default function Home() {
               </p>
               <p>
                 Correcting a nearly-right account of your own reasoning is a far easier task than
-                explaining that reasoning cold &mdash; and it surfaces more.
+                explaining that reasoning cold, and it surfaces more.
               </p>
             </div>
             <ScreenshotFrame
@@ -268,7 +268,7 @@ export default function Home() {
       <section className="section section-dark">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Why Uplearn</span>
+            <span className="eyebrow">Why Uplearn.io</span>
             <h2>Why this is hard to copy</h2>
           </div>
           <div className="grid-4">

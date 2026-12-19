@@ -1,4 +1,4 @@
-// Proof points used on the home page and Why Uplearn. Every figure carries its
+// Proof points used on the home page and Why Uplearn.io. Every figure carries its
 // source; nothing goes on the site without one. The Deloitte retirement figures
 // from the spec are deliberately absent: they reach us second-hand through a
 // vendor blog, and a homepage claim needs the original report.
@@ -25,7 +25,7 @@ export const PROOF_STATS = [
   },
 ]
 
-// The longer evidence sections on Why Uplearn.
+// The longer evidence sections on Why Uplearn.io.
 export const RESEARCH_SECTIONS = [
   {
     title: 'Agents are failing, and missing context is a main reason',
@@ -99,10 +99,10 @@ export const RESEARCH_SECTIONS = [
   },
 ]
 
-// Why Uplearn comparison. The "trains people too" row from the spec is gone
+// Why Uplearn.io comparison. The "trains people too" row from the spec is gone
 // with the training half of the offer.
 export const COMPARISON = {
-  columns: ['Context and data vendors', 'Big consultancies', 'Knowledge management firms', 'Uplearn'],
+  columns: ['Context and data vendors', 'Big consultancies', 'Knowledge management firms', 'Uplearn.io'],
   rows: [
     {
       label: 'Source of knowledge',
