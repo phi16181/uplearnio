@@ -7,7 +7,7 @@
 // time by scripts/check-seo.js.
 
 // Override at build time with SITE_URL=https://www.example.com npm run build.
-export const DEFAULT_SITE_URL = 'https://uplearn.io'
+export const DEFAULT_SITE_URL = 'https://www.uplearn.io'
 
 export const SITE_NAME = 'Uplearn.io'
 export const CONTACT_EMAIL = 'ben@uplearn.io'
