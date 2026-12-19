@@ -18,6 +18,10 @@ export default function Services() {
 
       <section className="section">
         <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">What We Do</span>
+            <h2>Pick the problem you have right now</h2>
+          </div>
           <div className="grid-3">
             {services.map((service) => (
               <ServiceCard key={service.slug} {...service} />

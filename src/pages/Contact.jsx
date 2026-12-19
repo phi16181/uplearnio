@@ -68,6 +68,7 @@ export default function Contact() {
         <div className="container">
           <div className="contact-layout">
             <form className="contact-form" onSubmit={handleSubmit}>
+              <h2>Tell us about the role</h2>
               <div className="field-row">
                 <label>
                   <span>Name</span>
@@ -122,7 +123,7 @@ export default function Contact() {
 
             <aside className="contact-aside">
               <div className="panel">
-                <h3>What happens on the call</h3>
+                <h2>What happens on the call</h2>
                 <ul className="included-list">
                   <li>Which decisions in the role actually carry the risk</li>
                   <li>Who makes them well, and how thin that bench is</li>

@@ -118,16 +118,49 @@ npm run build:client   # client build only, no prerender
 npm run preview        # preview the production build locally
 ```
 
-`npm run build` runs three steps: a client build, an SSR build of `src/entry-server.jsx` into
-`dist-ssr/`, and `scripts/prerender.js`, which renders each public route and writes
-`dist/<route>/index.html` with a route-specific `<title>` and meta description. New public
-routes need an entry in the `ROUTES` array in that script (the two non-core service pages are
-generated from `src/data/services.js` automatically).
+`npm run build` runs four steps: the `npm run seo` gate, a client build, an SSR build of
+`src/entry-server.jsx` into `dist-ssr/`, and `scripts/prerender.js`, which renders each public
+route and writes `dist/<route>/index.html` with a full route-specific head. New public routes
+need an entry in `PAGES` in `src/data/seo.js`.
 
 `vite preview` applies its SPA fallback before looking for nested `index.html` files, which
 would serve the home page for every path and hide prerendering bugs entirely. The
 `servePrerendered` plugin in `vite.config.js` resolves `dist/<path>/index.html` first so the
 preview matches what a static host actually serves.
+
+## SEO
+
+`src/data/seo.js` is the single source of truth for everything that lands in a page's
+`<head>`. Each entry in `PAGES` carries the path, title, meta description, `ogTitle` for the
+social card, a schema type and a sitemap priority. Nothing is hardcoded in a component, and
+`scripts/prerender.js` reads the same file, so one edit updates the rendered head, the
+sitemap, the canonical and the social card together.
+
+Each prerendered page gets a canonical URL, the full Open Graph and Twitter card set, a
+JSON-LD `@graph`, and a 1200x630 social image. Non-home pages also get a `BreadcrumbList`.
+Schema types in use: `Organization` and `WebSite` on the home page, `Service` on service
+pages, `AboutPage` plus `Person` on About, `ContactPage` on Contact, `WebPage` elsewhere.
+
+The build writes `dist/sitemap.xml` (public routes only, retired URLs excluded) and
+`dist/robots.txt`. Redirect stubs are deliberately **not** disallowed in robots.txt: a crawler
+has to fetch one to see its `noindex` and canonical link.
+
+```
+npm run seo            # lint titles, descriptions and schema; the build gate
+npm run og             # regenerate public/og/*.jpg social cards via Playwright
+SITE_URL=https://www.uplearn.io npm run build   # override the production origin
+```
+
+`scripts/check-seo.js` fails the build on a missing, duplicate or out-of-range title or
+description (titles 35 to 62 characters, descriptions 130 to 165), or a missing `ogTitle` or
+schema type. It runs before Vite, so a bad entry never reaches a deploy.
+
+The social cards in `public/og/` are committed so a deploy needs no browser. Rerun `npm run
+og` after changing any `ogTitle` or the logo.
+
+The production origin defaults to `DEFAULT_SITE_URL` in `src/data/seo.js`. Canonicals, the
+sitemap and absolute OG image URLs all derive from it, so set `SITE_URL` at build time if the
+site is served from a different origin.
 
 ## Deploying
 This is a static site. `npm run build` outputs a `dist/` folder you can deploy to Netlify,
