@@ -170,6 +170,10 @@ and `noindex`. Configure host-level 301s for those paths where you can. The stub
 plain static host serves in the meantime. Still configure an SPA fallback to `index.html` for
 anything not prerendered.
 
+Canonicals point at the apex domain, so configure a host-level 301 from `www.uplearn.io` to
+`uplearn.io` as well. Without it both hosts serve the same pages and compete for the same
+canonical.
+
 ## Images
 Imagery beyond the logo is inline SVG/CSS rather than re-hosted JPEGs, which keeps the site
 fast. Swap in real photos any time by adding files to `src/assets/` and importing them where
