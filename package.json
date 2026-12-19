@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
+    "build": "node scripts/check-seo.js && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:client": "vite build"
+    "build:client": "vite build",
+    "seo": "node scripts/check-seo.js",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "react": "^19.2.7",

@@ -43,6 +43,10 @@ export default function Security() {
 
       <section className="section">
         <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">Our Commitments</span>
+            <h2>Six things that hold on every engagement</h2>
+          </div>
           <div className="grid-2">
             {PRINCIPLES.map((item) => (
               <div className="reason-card" key={item.title}>

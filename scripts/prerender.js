@@ -1,81 +1,28 @@
 // Renders every public route to static HTML after `vite build`, so the site
 // serves real content to crawlers and AI assistants rather than an empty shell.
-// Hosting still needs an SPA fallback for anything not listed here.
+// Also writes the canonical, Open Graph and JSON-LD head, plus sitemap.xml and
+// robots.txt. Hosting still needs an SPA fallback for anything not listed here.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import services from '../src/data/services.js'
 import { PATH_REDIRECTS } from '../src/data/redirects.js'
+import {
+  DEFAULT_SITE_URL,
+  PAGES,
+  SITE_NAME,
+  buildJsonLd,
+  ogImagePath,
+} from '../src/data/seo.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
 
-const SITE_NAME = 'Uplearn.io'
-
-const ROUTES = [
-  {
-    url: '/',
-    title: `${SITE_NAME} | Expertise Capture for AI Agents`,
-    description:
-      'Your AI agents have your data but not your judgment. We capture how your best people actually decide and turn it into knowledge your agents can use, without weeks of expert interviews.',
-  },
-  {
-    url: '/expertise-capture',
-    title: `Expertise Capture for AI Agents | ${SITE_NAME}`,
-    description:
-      'Capture the cues, exceptions and escalation instincts your experts never wrote down, and package them for your agent platform with the evaluation set to check them.',
-  },
-  {
-    url: '/method',
-    title: `The Uplearn.io Method: Capture, Confirm, Apply`,
-    description:
-      'Automated capture from work that already happened, experts confirming drafts instead of sitting through interviews, and knowledge packaged for your agents.',
-  },
-  {
-    url: '/services',
-    title: `Services | ${SITE_NAME}`,
-    description:
-      'Expertise-to-Agent capture, agent evaluation built from confirmed expert cases, and human-AI work design that decides which calls stay with people.',
-  },
-  {
-    url: '/industries',
-    title: `Industries | ${SITE_NAME}`,
-    description:
-      'Insurance, field service, utilities, healthcare operations, financial operations and IT security: where expert judgment drives the outcome and the experienced are retiring.',
-  },
-  {
-    url: '/why-uplearn',
-    title: `Why Uplearn.io | Expertise Capture for AI Agents`,
-    description:
-      'Platform vendors give you the runtime. Consultancies give you the strategy. Neither gets the reasoning out of your experts and into a form an agent can use.',
-  },
-  {
-    url: '/security',
-    title: `Security & Data | ${SITE_NAME}`,
-    description:
-      'You scope the sources, experts confirm before anything is used, every captured item is traceable to a case and a person, and you own the output.',
-  },
-  {
-    url: '/about',
-    title: `About | ${SITE_NAME}`,
-    description:
-      'Twenty years of knowledge elicitation, thirty years of systems engineering, and operating experience: the three things expertise capture for agents has to sit between.',
-  },
-  {
-    url: '/contact',
-    title: `Contact | ${SITE_NAME}`,
-    description:
-      'Which role would hurt most to lose? Book a scoping call and we will tell you whether there is enough of a record to capture from.',
-  },
-  ...services
-    .filter((service) => !service.core)
-    .map((service) => ({
-      url: service.path,
-      title: `${service.title} | ${SITE_NAME}`,
-      description: service.oneLine,
-    })),
-]
+// Deploys to another host override this: SITE_URL=https://www.uplearn.io npm run build
+const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+const TWITTER_HANDLE = '@UpLearnio'
+const BUILD_DATE = new Date().toISOString().slice(0, 10)
 
 function escapeAttribute(value) {
   return value
@@ -85,13 +32,56 @@ function escapeAttribute(value) {
     .replaceAll('"', '&quot;')
 }
 
-function applyMeta(html, { title, description }) {
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttribute(title)}</title>`)
+function meta(attr, name, content) {
+  return `    <meta ${attr}="${name}" content="${escapeAttribute(content)}" />`
+}
+
+function canonicalUrl(routePath) {
+  return `${SITE_URL}${routePath === '/' ? '/' : routePath}`
+}
+
+function headFor(page) {
+  const url = canonicalUrl(page.path)
+  const image = `${SITE_URL}${ogImagePath(page.path)}`
+  const ogTitle = page.ogTitle || page.title
+
+  // JSON.stringify can emit `</script>` inside a string value and close the
+  // block early; escaping `<` is the standard guard.
+  const jsonLd = JSON.stringify(buildJsonLd(page, SITE_URL, services)).replaceAll('<', '\\u003c')
+
+  return [
+    `    <link rel="canonical" href="${escapeAttribute(url)}" />`,
+    meta('property', 'og:type', 'website'),
+    meta('property', 'og:site_name', SITE_NAME),
+    meta('property', 'og:locale', 'en_US'),
+    meta('property', 'og:url', url),
+    meta('property', 'og:title', ogTitle),
+    meta('property', 'og:description', page.description),
+    meta('property', 'og:image', image),
+    meta('property', 'og:image:width', '1200'),
+    meta('property', 'og:image:height', '630'),
+    meta('property', 'og:image:alt', `${ogTitle} (${SITE_NAME})`),
+    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('name', 'twitter:site', TWITTER_HANDLE),
+    meta('name', 'twitter:title', ogTitle),
+    meta('name', 'twitter:description', page.description),
+    meta('name', 'twitter:image', image),
+    `    <script type="application/ld+json">${jsonLd}</script>`,
+  ].join('\n')
+}
+
+function applyHead(html, page) {
+  const withText = html
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttribute(page.title)}</title>`)
     .replace(
       /<meta name="description" content="[\s\S]*?"\s*\/?>/,
-      `<meta name="description" content="${escapeAttribute(description)}" />`,
+      `<meta name="description" content="${escapeAttribute(page.description)}" />`,
     )
+
+  if (!withText.includes('</head>')) {
+    throw new Error('prerender: template has no </head> to extend')
+  }
+  return withText.replace('</head>', `${headFor(page)}\n  </head>`)
 }
 
 const { render } = await import(path.join(root, 'dist-ssr', 'entry-server.js'))
@@ -101,39 +91,42 @@ if (!template.includes('<div id="root"></div>')) {
   throw new Error('prerender: could not find the root container in dist/index.html')
 }
 
-for (const route of ROUTES) {
-  const html = applyMeta(template, route).replace(
+for (const page of PAGES) {
+  const html = applyHead(template, page).replace(
     '<div id="root"></div>',
-    `<div id="root">${render(route.url)}</div>`,
+    `<div id="root">${render(page.path)}</div>`,
   )
 
   const outFile =
-    route.url === '/'
+    page.path === '/'
       ? path.join(distDir, 'index.html')
-      : path.join(distDir, route.url.slice(1), 'index.html')
+      : path.join(distDir, page.path.slice(1), 'index.html')
 
   await mkdir(path.dirname(outFile), { recursive: true })
   await writeFile(outFile, html)
-  console.log(`prerendered ${route.url}`)
+  console.log(`prerendered ${page.path}`)
 }
 
 // URLs the earlier supply-chain positioning published. A host-level 301 is the
 // right answer where you can configure one; these stubs are what a plain static
 // host serves in the meantime. They deliberately skip the app bundle, so a
 // crawler follows the canonical link and a browser never hydrates the wrong
-// markup for the page it is leaving.
+// markup for the page it is leaving. They are left out of the sitemap and are
+// not blocked in robots.txt, because a crawler has to fetch one to see that it
+// has moved.
 async function writeRedirectStub(fromPath, target) {
+  const absolute = `${SITE_URL}${target}`
   const stub = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex, follow" />
     <meta http-equiv="refresh" content="0; url=${escapeAttribute(target)}" />
-    <link rel="canonical" href="${escapeAttribute(target)}" />
+    <link rel="canonical" href="${escapeAttribute(absolute)}" />
     <title>Moved | ${SITE_NAME}</title>
   </head>
   <body>
-    <p>This page has moved to <a href="${escapeAttribute(target)}">${escapeAttribute(target)}</a>.</p>
+    <p>This page has moved to <a href="${escapeAttribute(target)}">${escapeAttribute(absolute)}</a>.</p>
   </body>
 </html>
 `
@@ -149,6 +142,27 @@ for (const [from, target] of redirectEntries) {
   await writeRedirectStub(from.replace(/^\//, ''), target)
 }
 
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${PAGES.map(
+  (page) => `  <url>
+    <loc>${escapeAttribute(canonicalUrl(page.path))}</loc>
+    <lastmod>${BUILD_DATE}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`,
+).join('\n')}
+</urlset>
+`
+await writeFile(path.join(distDir, 'sitemap.xml'), sitemap)
+
+const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+await writeFile(path.join(distDir, 'robots.txt'), robots)
+
 console.log(
-  `prerender: wrote ${ROUTES.length} routes and ${redirectEntries.length} redirect stubs`,
+  `prerender: ${PAGES.length} routes, ${redirectEntries.length} redirect stubs, sitemap.xml and robots.txt at ${SITE_URL}`,
 )

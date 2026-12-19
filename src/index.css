@@ -243,8 +243,10 @@ button { font-family: inherit; cursor: pointer; }
 .feature-card p { color: var(--slate-500); font-size: 14.5px; }
 
 .cta-band {
-  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-  color: var(--slate-50); border-radius: 24px; padding: 56px; text-align: center;
+  background-color: var(--navy-950);
+  background-image: radial-gradient(900px 420px at 50% -20%, rgba(14, 165, 233, 0.15), transparent 70%);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--slate-50); padding: 76px 0; text-align: center;
 }
 .cta-band h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
 .cta-band p { color: var(--slate-400); max-width: 520px; margin: 0 auto 28px; }
@@ -539,3 +541,8 @@ button { font-family: inherit; cursor: pointer; }
 .contact-aside .contact-card { text-align: left; padding: 24px; }
 .contact-aside .contact-card h3 { font-size: 14px; margin-bottom: 8px; }
 .contact-aside .contact-card p { font-size: 14.5px; color: var(--slate-500); }
+
+.contact-form h2 { font-size: 19px; margin-bottom: 2px; }
+.contact-aside .panel h2 { font-size: 17px; margin-bottom: 18px; }
+
+@media (max-width: 720px) { .cta-band { padding: 56px 0; } }
