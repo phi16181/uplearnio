@@ -98,16 +98,58 @@ not a different logo: the web weights close up at tab size.
 
 ## Screenshots
 
-`src/components/ScreenshotFrame.jsx` renders a deliberately visible **placeholder** when no
-`src` is passed, so nothing ships looking like a finished product screenshot when it isn't one.
-To drop in a real image, add it to `src/assets/` and pass it as `src` with an `alt`.
+`src/components/ScreenshotFrame.jsx` renders an image when passed a `src`, and a deliberately
+visible **placeholder** when not, so nothing ships looking like a finished product screenshot
+when it isn't one. Every frame on the site now has a real image.
+
+Four of them are built from committed HTML under `scripts/mocks/`, which share `chrome.css`.
+`node scripts/mocks/render.mjs <name>` re-renders one into `src/assets/`, or all of them with no
+argument, so a copy change is an edit and a command rather than a rebuild. It fails rather than
+crops when a mock outgrows its canvas.
 
 ## Contact form
 
-There is no backend. `src/pages/Contact.jsx` composes a pre-filled `mailto:` in the visitor's
-own mail client. Fine as an interim, but it loses anyone without a configured desktop client.
-Replace `buildMailto()` with a POST to a real form endpoint when one exists; the fields are
-already named for it.
+`src/pages/Contact.jsx` posts to `api/contact.js`, a Vercel function that sends the message on
+through [Resend](https://resend.com). Vercel serves anything under `api/` at `/api/<name>`
+regardless of the framework, so this runs beside the static build and changes nothing about how
+the site is built.
+
+Mail goes over Resend's HTTPS API rather than SMTP: a serverless function has no local mail
+transport, and holding an SMTP connection open from one is unreliable.
+
+### Setting it up
+
+1. **Verify a sending domain in Resend.** Use a subdomain, `mail.uplearn.io`, not the apex.
+   Adding a sender's SPF record to `uplearn.io` itself risks the records that deliver the inbox.
+   Resend gives you the DKIM and SPF records to add at your DNS host.
+2. **Add the environment variables** to the Vercel project, for Production *and* Preview:
+
+   | Variable | Required | Default |
+   | :------- | :------- | :------ |
+   | `RESEND_API_KEY` | yes | none |
+   | `CONTACT_TO` | no | `ben@uplearn.io` |
+   | `CONTACT_FROM` | no | `Uplearn.io <forms@mail.uplearn.io>` |
+
+   `CONTACT_FROM` must sit on the domain verified in step 1.
+3. **Check the routing** with `curl https://uplearn.io/api/contact`. It answers
+   `{"ok":true,"configured":true}` once the key is set, `configured:false` if it is missing, and
+   HTML if a catch-all rewrite is swallowing `/api` (there is none today, so this is a
+   regression check rather than an expected problem).
+
+Until a key is set the endpoint answers 503 and the form falls back to the visitor's own mail
+client, so a missing key loses nobody.
+
+### What it does with a submission
+
+The visitor's address goes in `Reply-To`, never `From`: putting it in `From` is the forged
+sender that gets mail filed as spam. `From` stays on the verified domain, so you reply from your
+inbox and it reaches them.
+
+Spam is handled by a hidden field and a minimum fill time, both in `api/contact.js`. A
+submission that trips either is accepted as far as the visitor can see, which is the point, but
+it is logged rather than dropped without trace, so a real one caught by mistake is recoverable
+from the function log. Neither check replaces a real challenge if this ever draws targeted
+abuse; Cloudflare Turnstile or Vercel's firewall is the next step.
 
 ## Getting started
 ```

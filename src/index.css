@@ -538,6 +538,12 @@ button { font-family: inherit; cursor: pointer; }
   outline: none; border-color: var(--sky-400); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 .form-note { font-size: 13px; color: var(--slate-500); }
+/* The global rule strips color and underline from every anchor, so the
+   fallback link has to ask for both: it only appears when sending failed, and
+   it is the one thing on the page the visitor then needs to find. */
+.form-note a { color: #0369a1; text-decoration: underline; text-underline-offset: 2px; }
+.form-note a:hover { color: var(--navy-900); }
+.form-note.is-error, .form-note.is-error a { color: #9f1239; }
 .contact-aside { display: flex; flex-direction: column; gap: 20px; }
 .contact-aside .contact-card { text-align: left; padding: 24px; }
 .contact-aside .contact-card h3 { font-size: 14px; margin-bottom: 8px; }
@@ -630,3 +636,10 @@ button { font-family: inherit; cursor: pointer; }
 /* Side by side is the whole point, so it holds as long as it stays readable
    and stacks only when the columns would get too narrow for the verdict line. */
 @media (max-width: 430px) { .jc { grid-template-columns: 1fr; gap: 10px; max-width: 100%; } }
+
+/* The honeypot on the contact form. Off-screen rather than display:none, since
+   some bots skip a field the browser would never render. */
+.hp-field {
+  position: absolute; left: -9999px; width: 1px; height: 1px;
+  overflow: hidden; opacity: 0; pointer-events: none;
+}
