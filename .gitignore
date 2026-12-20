@@ -4,3 +4,7 @@ dist-ssr
 *.local
 .DS_Store
 npm-debug.log*
+
+# Rendered LinkedIn graphics. Derived from scripts/social/*.html, so they are
+# regenerated rather than versioned.
+scripts/social/out/

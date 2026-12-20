@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- LinkedIn post 3: why we do not interview experts. The exchange is
+     illustrative and quotes no real person.
+     Regenerate: node scripts/social/render.mjs post-3-confirm -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+  .rows { display: flex; flex-direction: column; gap: 30px; }
+  .row { display: grid; grid-template-columns: 252px 1fr; gap: 28px; align-items: center; }
+  .ask { font-size: 25px; line-height: 1.35; font-weight: 700; color: var(--slate-50); letter-spacing: -0.012em; }
+  .ask small { display: block; margin-top: 9px; font-size: 18px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate-500); }
+  .bubble {
+    border-radius: 20px; padding: 30px 32px; border: 1px solid var(--navy-700);
+    background: linear-gradient(180deg, rgba(27, 39, 64, 0.72), rgba(11, 18, 32, 0.92));
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.38);
+  }
+  .bubble.warn { border-color: rgba(251, 113, 133, 0.32); }
+  .bubble.ok { border-color: rgba(56, 189, 248, 0.44); }
+  .said { font-size: 27px; line-height: 1.45; color: var(--slate-50); }
+  .verdictline { margin-top: 18px; font-size: 20px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .verdictline.warn { color: var(--rose-400); }
+  .verdictline.ok { color: var(--teal-300); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="mast">
+    <svg width="46" height="46" viewBox="0 0 40 40">
+      <circle cx="20" cy="10" r="5" fill="#38bdf8"/>
+      <g stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M20 15v7"/><path d="M9 22h22"/><path d="M9 22v3.3"/><path d="M20 22v3.3"/><path d="M31 22v3.3"/>
+        <circle cx="9" cy="29.5" r="4.2"/><circle cx="20" cy="29.5" r="4.2"/><circle cx="31" cy="29.5" r="4.2"/>
+      </g>
+    </svg>
+    <span class="name">Uplearn<span class="tld">.io</span></span>
+  </div>
+
+  <p class="eyebrow">Why we don't interview your experts</p>
+  <h1 class="small">Nobody can explain<br>their own judgment<br><span class="accent">on demand.</span></h1>
+  <p class="deck">So we stop asking. We draft what the record already says they know,
+    and let them correct it.</p>
+
+  <div class="body">
+    <div class="rows">
+      <div class="row">
+        <p class="ask">Ask how they decide<small>The interview</small></p>
+        <div class="bubble warn">
+          <p class="said">&ldquo;I look at the damage, check the book value, and use my experience.&rdquo;</p>
+          <p class="verdictline warn">True. And useless to an agent.</p>
+        </div>
+      </div>
+      <div class="row">
+        <p class="ask">Show a draft of how they decide<small>What we do instead</small></p>
+        <div class="bubble ok">
+          <p class="said">&ldquo;Close. But I only flag the rail on unibody models, and I call the shop before I total anything.&rdquo;</p>
+          <p class="verdictline ok">That's the knowledge. Confirmed, and traceable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="claim">Capture without interview marathons</span>
+    <span class="url">uplearn<i>.io</i></span>
+  </div>
+</div>
+</body></html>
