@@ -1,5 +1,5 @@
 // Fails the build on the SEO mistakes that are easy to make and invisible
-// afterwards: duplicate or missing titles, descriptions that will be cut off
+// afterward: duplicate or missing titles, descriptions that will be cut off
 // in a result, and routes that exist in the app but not in the sitemap.
 import { PAGES } from '../src/data/seo.js'
 

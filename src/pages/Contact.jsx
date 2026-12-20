@@ -35,7 +35,7 @@ function buildMailto(form) {
     'Message:',
     form.message,
   ]
-  const subject = form.company ? `Scoping call: ${form.company}` : 'Scoping call enquiry'
+  const subject = form.company ? `Scoping call: ${form.company}` : 'Scoping call inquiry'
   return `mailto:ben@uplearn.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
 }
 

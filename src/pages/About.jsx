@@ -118,7 +118,7 @@ export default function About() {
               <h3>What we don&rsquo;t do</h3>
               <ul className="included-list">
                 <li>Sell or resell an agent platform</li>
-                <li>Run generic AI training programmes</li>
+                <li>Run generic AI training programs</li>
                 <li>Produce a strategy deck and leave</li>
                 <li>Interview your experts for weeks</li>
                 <li>Put anything in a knowledge pack that an expert has not confirmed</li>

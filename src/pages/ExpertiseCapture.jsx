@@ -115,7 +115,7 @@ export default function ExpertiseCapture() {
             <span className="eyebrow">Good Candidates</span>
             <h2>Roles where this pays for itself first</h2>
             <p>
-              High-judgment work, a thin bench of people who do it well, and an agent programme
+              High-judgment work, a thin bench of people who do it well, and an agent program
               already underway.
             </p>
           </div>
