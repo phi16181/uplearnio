@@ -40,7 +40,7 @@ const services = [
       },
       {
         title: 'Connect',
-        body: 'An experience capture platform reads the relevant history where the work already lives: Teams, Slack, Outlook, Jira, meeting transcripts.',
+        body: 'Our experience capture platform reads the relevant history where the work already lives: Teams, Slack, Outlook, Jira, meeting transcripts.',
       },
       {
         title: 'Draft and confirm',

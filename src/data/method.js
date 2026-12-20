@@ -10,7 +10,7 @@ const METHOD_STEPS = [
     title: 'Capture',
     kicker: 'Automated, from work that already happened',
     summary:
-      'An experience capture platform reads the record your experts have already produced: the threads where a hard call was argued out, the escalation that turned into a decision, the handover notes, the post-incident reviews.',
+      'Our experience capture platform reads the record your experts have already produced: the threads where a hard call was argued out, the escalation that turned into a decision, the handover notes, the post-incident reviews.',
     detail:
       'Nothing is staged for us. We do not book your senior people into weeks of interviews, because the reasoning we are after is already in the work, and interviews are the slowest and least reliable way to get at it. People are poor narrators of their own expertise: asked to explain how they decide, they describe the rule they were taught, not the cue they actually used.',
     points: [

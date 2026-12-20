@@ -182,7 +182,7 @@ export default function Home() {
                 need are the people who can least afford the time.
               </p>
               <p>
-                We use an experience capture platform that reads the record your experts have
+                We use our experience capture platform, which reads the record your experts have
                 already produced: the threads where a hard call was argued out, the
                 escalation that became a decision, the post-incident review. It drafts what the
                 record says they know. Then your experts spend short sessions confirming or
@@ -197,7 +197,7 @@ export default function Home() {
             <ScreenshotFrame
               src={capturedDecisions}
               label="Captured decisions in use"
-              alt="A project view in the experience capture platform, comparing a live project's decisions against sixteen completed projects. It flags that the vendor was selected directly, where the projects with the best outcomes selected via benchmark, and charts the paths similar projects took through each phase."
+              alt="A project view in our experience capture platform, comparing a live project's decisions against sixteen completed projects. It flags that the vendor was selected directly, where the projects with the best outcomes selected via benchmark, and charts the paths similar projects took through each phase."
               caption="Decisions captured from completed work, set against the choices a live project is making."
             />
           </div>

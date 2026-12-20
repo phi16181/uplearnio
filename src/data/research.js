@@ -136,7 +136,7 @@ export const MOAT = [
   },
   {
     title: 'No interview marathons',
-    body: 'An experience capture platform reads where your experts already work and drafts what they know. Experts confirm or correct each draft in seconds, and answer short questions only about the gaps. This removes the single biggest obstacle to capturing expertise: expert time.',
+    body: 'Our experience capture platform reads where your experts already work and drafts what they know. Experts confirm or correct each draft in seconds, and answer short questions only about the gaps. This removes the single biggest obstacle to capturing expertise: expert time.',
   },
   {
     title: 'Traceable',

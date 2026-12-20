@@ -103,7 +103,7 @@ export default function About() {
                 produces a taxonomy, not knowledge.
               </p>
               <p>
-                We do not sell a platform and we do not resell anyone else&rsquo;s. We use an
+                We do not sell a platform and we do not resell anyone else&rsquo;s. We use our own
                 experience capture platform to do the automated part of the work, and what you keep
                 at the end is the knowledge, the evaluation set and the rules, in formats
                 your team can take anywhere.
