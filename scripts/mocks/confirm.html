@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  Source for src/assets/method-confirm.webp, the "Confirm view" screenshot on /method.
+  The scenario is illustrative: it names no real expert and no real case, and
+  the figures in it belong to the mock, not to a claim the site makes.
+
+  Regenerate with:  node scripts/mocks/render.mjs confirm
+-->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="chrome.css">
+<style>
+
+  .draftbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: #64748b; }
+  .draftbox .tagline { font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
+  .fixbox { margin-top: 6px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px;
+    padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: #0f172a; }
+  .fixbox .tagline { font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #0f766e; margin-bottom: 4px; }
+  .trace { display: flex; gap: 18px; font-size: 10.5px; color: #64748b; }
+  .trace b { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #94a3b8; margin-bottom: 3px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: #e0f2fe; color: #0369a1;
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+  <div class="rail">
+    <svg class="mark" viewBox="0 0 40 40" width="26" height="26">
+      <circle cx="20" cy="10" r="5" fill="#38bdf8"/>
+      <g stroke="#f6f9fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M20 15v7"/><path d="M9 22h22"/><path d="M9 22v3.3"/><path d="M20 22v3.3"/><path d="M31 22v3.3"/>
+        <circle cx="9" cy="29.5" r="4.2"/><circle cx="20" cy="29.5" r="4.2"/><circle cx="31" cy="29.5" r="4.2"/>
+      </g></svg>
+    <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+    <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+    <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/><path d="M4 15v3.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></div>
+    <div class="ic on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.2 2.6 2.6 5-5.4"/></svg></div>
+    <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"/><circle cx="17.5" cy="7" r="2.5"/><path d="M20 17H10"/><circle cx="6.5" cy="17" r="2.5"/></svg></div>
+    <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="m10 10.5-3-3m7 3 3-3m-7 7-3 3m7-3 3 3"/></svg></div>
+    <div class="spacer"></div>
+    <div class="me">JE</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <span>Confirm</span><span class="sep">/</span>
+      <span>Auto physical damage</span><span class="sep">/</span>
+      <b>Draft 12 of 46</b>
+      <span class="right"><span class="srch">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Search drafts</span></span>
+    </div>
+
+    <div class="sheet">
+      <div class="head">
+        <div>
+          <h1>Correcting a draft, not explaining from nothing</h1>
+          <div class="meta">Senior adjuster, auto physical damage. One draft at a time, on their own schedule.</div>
+        </div>
+        <div class="pills">
+          <span class="pill ok">Correction saved</span>
+          <span class="pill mute">No lecture asked for</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="block">
+          <div class="lab">What the record suggested</div>
+          <div class="draftbox">
+            <div class="tagline">Draft</div>
+            The adjuster totals a vehicle once the repair estimate passes 70% of actual cash value.
+          </div>
+          <div class="fixbox">
+            <div class="tagline">Corrected to</div>
+            The adjuster reads where the deformation sits before reading the percentage. On a unibody rear hit, the 70% threshold does not decide the call.
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="lab">Expert response</div>
+          <div class="opt"><span class="n"></span>Confirm the draft as written<span class="tag">Not used</span></div>
+          <div class="opt pick"><span class="n"></span>Correct the draft<span class="tag">Chosen</span></div>
+          <div class="opt"><span class="n"></span>Wrong idea entirely, start again<span class="tag">Not used</span></div>
+        </div>
+
+        <div class="block tint">
+          <div class="lab">What the correction surfaced</div>
+          <div class="quote">
+            <p>That is the rule, not the decision. The threshold assumes frame work, and most rear hits are not frame work. Nobody told me that. You learn it the first time you total a car the shop could have put right.</p>
+          </div>
+          <div class="who">Volunteered while correcting the draft. A direct question would not have reached it.</div>
+        </div>
+
+        <div class="block">
+          <div class="trace">
+            <span><b>Traced to</b>Claim 4871, Teams thread</span>
+            <span><b>Confirmed by</b>Senior adjuster, auto physical damage</span>
+            <span><b>Next</b>Queued for knowledge pack v4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="dot"></span>
+        Nothing enters the knowledge base until a named expert has confirmed it.
+      </div>
+    </div>
+  </div>
+</body></html>
