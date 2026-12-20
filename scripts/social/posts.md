@@ -1,7 +1,10 @@
 # LinkedIn lead generation posts
 
-Three posts, each with its graphic. Regenerate the images with
-`node scripts/social/render.mjs` (all three) or
+Six posts, each with its graphic. Posts 1 to 3 argue the problem from a worked
+example. Posts 4 to 6 explain plainly what we do and why it is needed, using
+the figures and the Forrester finding already published on the site.
+
+Regenerate the images with `node scripts/social/render.mjs` (all of them) or
 `node scripts/social/render.mjs post-1-judgment` (one). They land in
 `scripts/social/out/`, which is not committed.
 
@@ -12,6 +15,10 @@ more", so every hook below is written to work alone.
 The claim scenarios are illustrative. They name no real expert, employer or
 case, which matters here more than most places: the company sells captured
 provenance, so inventing some in an ad would undercut the pitch.
+
+Every figure comes from `src/data/research.js`, with the same source attached
+that the site carries. Nothing appears on a graphic that would not pass the
+site's own sourcing rule.
 
 ---
 
@@ -117,3 +124,98 @@ item stays traceable to the case it came from.
 That is expertise capture for AI agents: uplearn.io
 
 #AIAgents #AgenticAI #KnowledgeCapture #FutureOfWork
+
+---
+
+## Post 4 / Why this is needed, in published numbers
+
+**Graphic:** `uplearn-linkedin-why.png`
+
+95% of organizations saw no business return from their generative AI pilots.
+That is MIT NANDA, 2025, and the barrier they name is a learning gap: the
+systems do not retain feedback, adapt to context, or improve.
+
+Gartner expects more than 40% of agentic AI projects to be canceled by the end
+of 2027.
+
+Carnegie Mellon research, cited by Workday, puts agent success at roughly 35%
+on multi-step workflows against roughly 60% on simple ones. The difference is
+context.
+
+Read those three together and the pattern is hard to miss. These are not model
+failures. The models are good. What they are missing is the reasoning that
+tells an experienced person which rule applies, when it does not, and when to
+stop and hand the decision to someone else.
+
+That reasoning lives with your experts. It is not in the handbook and it is not
+in the ticket log, which is why pointing an agent at your documents does not
+close the gap.
+
+We capture it, confirm it with the expert who holds it, and hand it to your
+agent platform: uplearn.io
+
+#AgenticAI #AIAgents #AIStrategy #KnowledgeManagement
+
+---
+
+## Post 5 / What we actually do
+
+**Graphic:** `uplearn-linkedin-what.png`
+
+The whole thing in three steps.
+
+1. Capture. Our experience capture platform reads the record your experts have
+already produced: the threads where a hard call was argued out, the escalation
+that became a decision, the post-incident reviews. Your experts are not asked
+for anything in this step.
+
+2. Confirm. We draft what that record says they know and put each draft in
+front of them. They confirm it, correct it, or tell us the draft has the wrong
+idea entirely. Correcting a nearly-right account of your own reasoning is far
+easier than explaining it cold, and it surfaces what a direct question never
+would. Nothing enters the knowledge base until a named expert confirms it.
+
+3. Apply. Confirmed knowledge is packaged for your agent platform: decision
+cases, cues, exceptions, escalation rules and the vocabulary your experts use.
+Alongside it we build the evaluation set that answers the question your team
+cannot otherwise answer. Does the agent decide the way your experts decide?
+
+No interview marathons. Every item traceable to the case and the person it came
+from. You keep all of it, in formats you can take anywhere.
+
+That is expertise capture for AI agents: uplearn.io
+
+#AIAgents #AgenticAI #KnowledgeCapture #AIStrategy
+
+---
+
+## Post 6 / The gap nobody fills
+
+**Graphic:** `uplearn-linkedin-gap.png`
+
+Context and data vendors infer knowledge from your systems: SQL, dashboards,
+query history, documents.
+
+Knowledge management firms structure the documents you already have.
+
+The big consultancies build the platforms underneath all of it.
+
+All of that is real work, and none of it reaches the one place judgment
+actually lives.
+
+Forrester put the problem plainly in October 2026: agents are only as effective
+as the context they receive, knowledge is scattered across documents, systems
+and employee expertise, and data describes reality without explaining it.
+
+Your data describes what happened. Your experts know why it mattered.
+
+So we go straight at the expertise. We read the work your experts have already
+produced, draft what it says they know, and have them confirm or correct it.
+What you get back is an agent knowledge pack your platform can load, an
+evaluation test set built from confirmed expert cases, and escalation rules that
+keep the hard calls with people. All in formats you can take anywhere.
+
+We do not sell or resell an agent platform, and we will tell you when the answer
+is no: uplearn.io
+
+#AgenticAI #AIAgents #TacitKnowledge #KnowledgeManagement

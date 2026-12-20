@@ -100,3 +100,25 @@ h1.small { font-size: 58px; }
 .note { font-size: 24px; line-height: 1.45; color: var(--slate-400); }
 .flag { font-size: 24px; line-height: 1.45; color: var(--rose-400); }
 .cite { font-size: 24px; line-height: 1.45; color: var(--teal-300); }
+
+/* Stat rows. The figure carries the weight, the source sits under the claim
+   so a figure is never shown without where it came from. */
+.stats { display: flex; flex-direction: column; gap: 26px; }
+.stat { display: grid; grid-template-columns: 236px 1fr; gap: 30px; align-items: center; }
+.stat + .stat { padding-top: 26px; border-top: 1px solid var(--navy-700); }
+.fig {
+  font-size: 84px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  background: linear-gradient(135deg, var(--sky-400), var(--teal-300));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .claim2 { font-size: 26px; line-height: 1.4; color: var(--slate-50); }
+.stat .src { margin-top: 10px; font-size: 18px; color: var(--slate-500); }
+
+/* Numbered steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step { display: flex; flex-direction: column; gap: 16px; padding: 30px 26px; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(27, 39, 64, 0.72), rgba(11, 18, 32, 0.92));
+  border: 1px solid var(--navy-700); box-shadow: 0 26px 56px rgba(0, 0, 0, 0.38); }
+.step .num { font-size: 19px; font-weight: 800; letter-spacing: 0.1em; color: var(--sky-400); }
+.step h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.025em; }
+.step p { font-size: 21px; line-height: 1.45; color: var(--slate-400); }

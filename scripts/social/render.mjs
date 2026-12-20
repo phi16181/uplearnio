@@ -20,7 +20,10 @@ const outDir = process.env.SOCIAL_OUT || path.join(here, 'out')
 const SIZE = 1200
 const SCALE = 2
 
-const POSTS = ['post-1-judgment', 'post-2-exception', 'post-3-confirm']
+const POSTS = [
+  'post-1-judgment', 'post-2-exception', 'post-3-confirm',
+  'post-4-why', 'post-5-what', 'post-6-gap',
+]
 
 const wanted = process.argv[2] ? [process.argv[2]] : POSTS
 for (const name of wanted) {
