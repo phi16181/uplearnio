@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import ServiceCard from '../components/ServiceCard.jsx'
 import FeatureCard from '../components/FeatureCard.jsx'
-import NetworkArt from '../components/NetworkArt.jsx'
+import JudgmentContrast from '../components/JudgmentContrast.jsx'
 import capturedDecisions from '../assets/captured-decisions.webp'
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx'
 import services from '../data/services.js'
@@ -88,7 +88,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art">
-            <NetworkArt />
+            <JudgmentContrast />
           </div>
         </div>
       </section>
