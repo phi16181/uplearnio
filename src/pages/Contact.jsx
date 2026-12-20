@@ -195,10 +195,6 @@ export default function Contact() {
                 <h3>Elsewhere</h3>
                 <p>
                   <a href="https://www.linkedin.com/company/uplearn-io/" target="_blank" rel="noreferrer">LinkedIn</a>
-                  {' '}&middot;{' '}
-                  <a href="https://x.com/UpLearnio" target="_blank" rel="noreferrer">Twitter</a>
-                  {' '}&middot;{' '}
-                  <a href="https://www.facebook.com/profile.php?id=61581394787873" target="_blank" rel="noreferrer">Facebook</a>
                 </p>
               </div>
             </aside>
