@@ -1,7 +1,7 @@
 // The Lineage mark: one source at the top, passed down to the people and
 // systems that come after.
 //
-// The outline is `currentColor`, so the mark takes the text colour of whatever
+// The outline is `currentColor`, so the mark takes the text color of whatever
 // sits around it and works on a dark or a light ground with no second file.
 // Only the accent is fixed, and it shifts one step deeper on light grounds so
 // it keeps its contrast there (see --logo-accent in index.css).

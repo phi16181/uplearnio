@@ -80,7 +80,7 @@ The mark is the Lineage drawing: one source at the top, passed down to the peopl
 that come after.
 
 `src/components/Logo.jsx` renders it inline rather than loading an image file. The outline is
-`currentColor`, so the mark takes the text colour of whatever sits around it and needs no second
+`currentColor`, so the mark takes the text color of whatever sits around it and needs no second
 file for dark and light grounds. Only the accent is fixed, through `--logo-accent`, which steps
 from the brighter sky blue on dark grounds to a deeper one on light. The wordmark beside it is
 live text, which keeps it crisp at any size and lets it recolour with the theme.

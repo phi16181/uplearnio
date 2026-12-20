@@ -1,0 +1,101 @@
+/* Shared chrome for the product mock screenshots in this directory.
+   Each mock is 820x660 logical, rendered at 3x and downscaled: see render.mjs.
+   Colors track the brand tokens in src/index.css. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 820px; height: 660px; }
+body {
+  font-family: Inter, sans-serif; display: flex; background: #fff;
+  -webkit-font-smoothing: antialiased; color: #0f172a;
+}
+
+/* Icon rail */
+.rail {
+  width: 56px; flex: none; background: #0b1220; display: flex; flex-direction: column;
+  align-items: center; padding: 13px 0; gap: 15px;
+}
+.rail .mark { margin-bottom: 5px; }
+.rail .ic {
+  width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; color: #64748b;
+}
+.rail .ic.on { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+.rail .spacer { flex: 1; }
+.rail .me {
+  width: 26px; height: 26px; border-radius: 50%; background: #1b2740; color: #94a3b8;
+  font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+
+/* Sheet */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #f8fafc; }
+.topbar {
+  display: flex; align-items: center; gap: 8px; padding: 0 20px; height: 42px; flex: none;
+  background: #fff; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #64748b;
+}
+.topbar b { color: #0f172a; font-weight: 600; }
+.topbar .sep { color: #cbd5e1; }
+.topbar .right { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+.srch {
+  width: 148px; height: 24px; border: 1px solid #e2e8f0; border-radius: 7px; background: #f8fafc;
+  display: flex; align-items: center; padding: 0 8px; gap: 6px; font-size: 10.5px; color: #94a3b8;
+}
+.sheet { flex: 1; min-height: 0; padding: 16px 20px 0; display: flex; flex-direction: column; }
+
+/* Page head */
+.head { display: flex; align-items: flex-start; gap: 12px; }
+.head h1 { font-size: 21px; line-height: 1.22; letter-spacing: -0.015em; font-weight: 700; }
+.head .meta { margin-top: 6px; font-size: 11.5px; color: #64748b; }
+.pills { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+.pill {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.pill.ok { color: #0f766e; background: #ccfbf1; }
+.pill.pack { color: #0369a1; background: #e0f2fe; }
+.pill.wait { color: #92400e; background: #fef3c7; }
+.pill.mute { color: #64748b; background: #e2e8f0; }
+
+/* Blocks */
+.grid { margin-top: 13px; display: flex; flex-direction: column; gap: 9px; }
+.block { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 13px; }
+.block.tint { background: #f0fdfa; border-color: #99f6e4; }
+.block.tint .lab { color: #0f766e; }
+.lab {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #0ea5e9; margin-bottom: 6px;
+}
+.block p { font-size: 12.5px; line-height: 1.46; color: #334155; }
+.block p .hi { color: #0f172a; font-weight: 600; }
+.two { display: flex; gap: 9px; }
+.two > .block { flex: 1; min-width: 0; }
+
+/* Option rows */
+.opt {
+  display: flex; align-items: center; gap: 9px; padding: 6px 9px; border-radius: 7px;
+  font-size: 12px; color: #475569; border: 1px solid transparent;
+}
+.opt + .opt { margin-top: 3px; }
+.opt .n { width: 15px; height: 15px; border-radius: 50%; border: 1.3px solid #cbd5e1; flex: none; }
+.opt .tag {
+  margin-left: auto; font-size: 9px; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: #94a3b8; white-space: nowrap;
+}
+.opt.pick { background: #f0fdfa; border-color: #99f6e4; color: #0f172a; font-weight: 600; }
+.opt.pick .n { border-color: #14b8a6; background: #14b8a6; position: relative; }
+.opt.pick .n::after {
+  content: ""; position: absolute; left: 4px; top: 3px; width: 4px; height: 7px;
+  border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(42deg);
+}
+.opt.pick .tag { color: #0f766e; }
+
+/* Quote */
+.quote { border-left: 2.5px solid #38bdf8; padding-left: 11px; }
+.quote p { font-size: 12.5px; line-height: 1.5; color: #1e293b; }
+.who { margin-top: 7px; font-size: 10.5px; color: #64748b; }
+
+/* Footer strip */
+.foot {
+  margin-top: auto; display: flex; align-items: center; gap: 7px;
+  padding: 9px 2px 11px; font-size: 10.5px; color: #94a3b8;
+}
+.dot { width: 5px; height: 5px; border-radius: 50%; background: #14b8a6; flex: none; }

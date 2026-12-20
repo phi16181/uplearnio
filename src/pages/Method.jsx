@@ -2,6 +2,30 @@ import { Link } from 'react-router-dom'
 import MethodLoop from '../components/MethodLoop.jsx'
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx'
 import METHOD_STEPS, { METHOD_CONTRASTS } from '../data/method.js'
+import captureShot from '../assets/method-capture.webp'
+import confirmShot from '../assets/method-confirm.webp'
+import applyShot from '../assets/method-apply.webp'
+
+// One screenshot per step, keyed to the step it illustrates. The scenarios are
+// illustrative and share the claims example used elsewhere on the site; their
+// sources are committed under scripts/mocks/.
+const SHOTS = {
+  capture: {
+    src: captureShot,
+    alt: 'The capture view in our experience capture platform. It lists the sources it read, Teams, Outlook, Jira, meeting transcripts and handover notes, with how much of each, then the decision moments it found in them, each tagged as argued out, a reversal, an exception, a near miss or disputed. A panel states that this step costs the experts nothing.',
+    caption: 'The automated pass over work that already happened, before any expert is asked for anything.',
+  },
+  confirm: {
+    src: confirmShot,
+    alt: 'The confirm view in our experience capture platform. It shows a draft of what the record suggested an adjuster does, the correction the expert made to it, the three responses available to them, and the reasoning the correction drew out. Every item is traced to its case and to the expert who confirmed it.',
+    caption: 'A draft put in front of the expert, and the reasoning the correction drew out of them.',
+  },
+  apply: {
+    src: applyShot,
+    alt: 'The apply view in our experience capture platform. It lists what the knowledge pack contains, the result of the latest evaluation run against confirmed cases held back from the pack, the escalation rules that keep particular calls with a person, and the formats the pack exports to.',
+    caption: 'The pack your agents load, the test set that checks them, and the line they do not cross alone.',
+  },
+}
 
 export default function Method() {
   return (
@@ -44,7 +68,12 @@ export default function Method() {
                   ))}
                 </ul>
               </div>
-              <ScreenshotFrame label={`${step.title} view`} />
+              <ScreenshotFrame
+                src={SHOTS[step.key].src}
+                label={`${step.title} view`}
+                alt={SHOTS[step.key].alt}
+                caption={SHOTS[step.key].caption}
+              />
             </div>
           </div>
         </section>

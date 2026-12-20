@@ -103,7 +103,7 @@ export default function About() {
                 produces a taxonomy, not knowledge.
               </p>
               <p>
-                We do not sell a platform and we do not resell anyone else&rsquo;s. We use an
+                We do not sell a platform and we do not resell anyone else&rsquo;s. We use our own
                 experience capture platform to do the automated part of the work, and what you keep
                 at the end is the knowledge, the evaluation set and the rules, in formats
                 your team can take anywhere.
@@ -118,7 +118,7 @@ export default function About() {
               <h3>What we don&rsquo;t do</h3>
               <ul className="included-list">
                 <li>Sell or resell an agent platform</li>
-                <li>Run generic AI training programmes</li>
+                <li>Run generic AI training programs</li>
                 <li>Produce a strategy deck and leave</li>
                 <li>Interview your experts for weeks</li>
                 <li>Put anything in a knowledge pack that an expert has not confirmed</li>
