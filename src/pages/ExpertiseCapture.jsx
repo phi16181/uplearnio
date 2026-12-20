@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx'
+import decisionCase from '../assets/decision-case.webp'
 import { getCoreService } from '../data/services.js'
 
 const service = getCoreService()
@@ -34,7 +35,9 @@ export default function ExpertiseCapture() {
               </p>
             </div>
             <ScreenshotFrame
+              src={decisionCase}
               label="Captured decision case"
+              alt="A captured decision case in the experience capture platform. It records the situation (a repair estimate at 71% of actual cash value, against a rule that totals a vehicle above 70%), the three options weighed, the choice to repair, the adjuster's reasoning for why the threshold does not apply to this damage, and the outcome. It is marked confirmed by the expert and included in a knowledge pack."
               caption="A decision case: situation, options, choice, reasoning, outcome."
             />
           </div>
