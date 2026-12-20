@@ -21,7 +21,6 @@ const distDir = path.join(root, 'dist')
 
 // Deploys to another host override this: SITE_URL=https://uplearn.io npm run build
 const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
-const TWITTER_HANDLE = '@UpLearnio'
 const BUILD_DATE = new Date().toISOString().slice(0, 10)
 
 function escapeAttribute(value) {
@@ -62,7 +61,6 @@ function headFor(page) {
     meta('property', 'og:image:height', '630'),
     meta('property', 'og:image:alt', `${ogTitle} (${SITE_NAME})`),
     meta('name', 'twitter:card', 'summary_large_image'),
-    meta('name', 'twitter:site', TWITTER_HANDLE),
     meta('name', 'twitter:title', ogTitle),
     meta('name', 'twitter:description', page.description),
     meta('name', 'twitter:image', image),

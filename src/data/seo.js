@@ -23,8 +23,6 @@ export const ADDRESS = {
 
 export const SOCIAL_PROFILES = [
   'https://www.linkedin.com/company/uplearn-io/',
-  'https://x.com/UpLearnio',
-  'https://www.facebook.com/profile.php?id=61581394787873',
 ]
 
 // One entry per indexable route. `schema` names the JSON-LD shape built below.
