@@ -17,9 +17,10 @@ const AGENT_OPTIONS = [
   'Nothing running yet',
 ]
 
-// There is no backend behind this site, so the form composes an email in the
-// visitor's own client. Swap this for a real form endpoint when one exists;
-// every field is already named for it.
+// The form posts to /api/contact, a Vercel function that sends the message on.
+// This builds the same message as a mailto, kept as the fallback for when that
+// endpoint cannot be reached: a visitor who filled the form in should never
+// lose it to an error on our side.
 function buildMailto(form) {
   const lines = [
     `Name: ${form.name}`,
@@ -39,16 +40,46 @@ function buildMailto(form) {
   return `mailto:ben@uplearn.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
 }
 
+const NOTES = {
+  idle: 'We read every one of these. Expect a reply from a person, not a sequence.',
+  sending: 'Sending\u2026',
+  sent: 'Thank you. Your message is in, and a reply will come from ben@uplearn.io.',
+}
+
 export default function Contact() {
   const [form, setForm] = useState(BLANK)
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
+  // When the form was first drawn, so the endpoint can tell a person filling it
+  // in from a bot that submitted the instant the page loaded.
+  const [startedAt] = useState(() => Date.now())
+  // Named to look worth filling in to a bot reading the markup, and hidden from
+  // everyone else. Anything in it means the submission was not typed.
+  const [website, setWebsite] = useState('')
 
   const update = (field) => (event) => setForm((prev) => ({ ...prev, [field]: event.target.value }))
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    window.location.href = buildMailto(form)
-    setSent(true)
+    if (status === 'sending') return
+    setStatus('sending')
+    setError('')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website, startedAt }),
+      })
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}))
+        throw new Error(body.error || 'The message did not go through')
+      }
+      setForm(BLANK)
+      setStatus('sent')
+    } catch (sendError) {
+      setError(sendError.message)
+      setStatus('error')
+    }
   }
 
   return (
@@ -111,13 +142,33 @@ export default function Contact() {
                 <span>Anything else worth knowing</span>
                 <textarea rows="5" value={form.message} onChange={update('message')} />
               </label>
-              <button type="submit" className="btn btn-primary btn-block">
-                Request a Scoping Call
+              <label className="hp-field" aria-hidden="true">
+                <span>Website</span>
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </label>
+              <button
+                type="submit"
+                className="btn btn-primary btn-block"
+                disabled={status === 'sending' || status === 'sent'}
+              >
+                {status === 'sending' ? 'Sending\u2026' : 'Request a Scoping Call'}
               </button>
-              <p className="form-note">
-                {sent
-                  ? 'Your email client should have opened with this filled in. If it did not, write to ben@uplearn.io directly.'
-                  : 'This opens a pre-filled email in your own mail client. Nothing is sent from this page.'}
+              <p className={status === 'error' ? 'form-note is-error' : 'form-note'} aria-live="polite">
+                {status === 'error' ? (
+                  <>
+                    {error}. Nothing is lost:{' '}
+                    <a href={buildMailto(form)}>send it from your own mail client</a>, or write to
+                    ben@uplearn.io directly.
+                  </>
+                ) : (
+                  NOTES[status]
+                )}
               </p>
             </form>
 
